@@ -1,0 +1,399 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>14. ゲームの流れを作る &mdash; Pyxel による 3D ゲーム作成入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f4ea6a43" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="15. ステージを設計する" href="ch15_stage.html" />
+    <link rel="prev" title="13. 敵を作る" href="ch13_enemy.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Pyxel による 3D ゲーム作成入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_setup.html">1. Pyxel と環境構築</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_planning.html">2. ゲームの企画</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_basics.html">3. Pyxel の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_projection.html">4. 3D を画面に映す</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_faces.html">5. 面を描く</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_cube.html">6. Cube の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_vector.html">7. ベクトルと動き</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_matrix.html">8. 行列と回転</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_player.html">9. プレイヤーを動かす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_collision.html">10. 地形と当たり判定</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_camera.html">11. カメラを作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_gimmick.html">12. アイテムと仕掛け</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_enemy.html">13. 敵を作る</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">14. ゲームの流れを作る</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">14.1. 作るもの</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">14.2. 場面をクラスに分ける</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">14.3. タイトル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">14.4. ゲーム本編</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">14.5. 画面に情報を表示する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">14.6. ゲームオーバーと結果</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">14.7. 記録を保存する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">14.8. 試してみよう</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">14.9. まとめ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_stage.html">15. ステージを設計する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_visual.html">16. 見た目を整える</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch17_sound.html">17. 音と演出</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch18_test.html">18. テストと調整</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch19_publish.html">19. 公開する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch20_model.html">20. 3D モデルを使う</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch21_physics.html">21. 物理演算を使う</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_next.html">22. 次のステップ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_api.html">Cube の API 早見表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_math.html">数式のまとめ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_trouble.html">困ったときは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_answers.html">「試してみよう」の解答例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_samples.html">サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Pyxel による 3D ゲーム作成入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">14. </span>ゲームの流れを作る</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">14. </span>ゲームの流れを作る<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2><span class="section-number">14.1. </span>作るもの<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>タイトル、一時停止、ゲームオーバー、結果の画面を加え、最初から最後まで通して遊べるようにする。ライフ、経過時間、最短記録の保存も加える。</p>
+<figure class="align-default" id="id11">
+<a class="pixel reference internal image-reference" href="_images/step6_title.png"><img alt="タイトル画面" class="pixel" src="_images/step6_title.png" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 14.1 </span><span class="caption-text">タイトル画面</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="go">&gt; pyxel run ch14_step6/step6.py</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2><span class="section-number">14.2. </span>場面をクラスに分ける<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>画面ごとの処理を 1 つの <code class="docutils literal notranslate"><span class="pre">update</span></code> に書くと、「タイトルなら」「一時停止中なら」という条件分岐があらゆる所に現れる。<a class="reference internal" href="ch13_enemy.html"><span class="doc">第 13 章</span></a> の敵と同じく、ゲーム全体も状態機械とみなし、場面ごとにクラスを分ける。</p>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-number">リスト 14.1 </span><span class="caption-text">場面の基底クラス（step6.py）</span><a class="headerlink" href="#id12" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">638</span><span class="k">class</span><span class="w"> </span><span class="nc">Scene</span><span class="p">:</span>
+<span class="linenos">639</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;場面の基底クラス。update は次のフレームの場面を返す。&quot;&quot;&quot;</span>
+<span class="linenos">640</span>
+<span class="linenos">641</span>    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">&quot;Scene&quot;</span><span class="p">:</span>
+<span class="linenos">642</span>        <span class="k">return</span> <span class="bp">self</span>
+<span class="linenos">643</span>
+<span class="linenos">644</span>    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">645</span><span class="w">        </span><span class="sd">&quot;&quot;&quot;場面を描く。&quot;&quot;&quot;</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">update</span></code> は、次のフレームに表示する場面を返す。続けるなら自分自身を、移るなら新しい場面を返せばよい。</p>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-number">リスト 14.2 </span><span class="caption-text">現在の場面を動かす（step6.py）</span><a class="headerlink" href="#id13" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">749</span><span class="k">class</span><span class="w"> </span><span class="nc">App</span><span class="p">:</span>
+<span class="linenos">750</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">751</span>        <span class="n">pyxel</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;SKY CRYSTAL&quot;</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="n">FPS</span><span class="p">)</span>
+<span class="linenos">752</span>        <span class="bp">self</span><span class="o">.</span><span class="n">scene</span><span class="p">:</span> <span class="n">Scene</span> <span class="o">=</span> <span class="n">TitleScene</span><span class="p">()</span>
+<span class="linenos">753</span>        <span class="n">pyxel</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">draw</span><span class="p">)</span>
+<span class="linenos">754</span>
+<span class="linenos">755</span>    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">756</span>        <span class="bp">self</span><span class="o">.</span><span class="n">scene</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
+<span class="linenos">757</span>
+<span class="linenos">758</span>    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">759</span>        <span class="bp">self</span><span class="o">.</span><span class="n">scene</span><span class="o">.</span><span class="n">draw</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">App</span></code> は、現在の場面を動かすだけになる。場面が増えても、このクラスは変わらない。</p>
+<p>場面は移るたびに作り直す。前回の得点や位置が残る不具合は、ゲームで起きやすい。新しく作れば、初期化の漏れは起こらない。</p>
+</section>
+<section id="id4">
+<h2><span class="section-number">14.3. </span>タイトル<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-number">リスト 14.3 </span><span class="caption-text">タイトル画面（step6.py）</span><a class="headerlink" href="#id14" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">648</span><span class="k">class</span><span class="w"> </span><span class="nc">TitleScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+<span class="linenos">649</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;タイトル画面。&quot;&quot;&quot;</span>
+<span class="linenos">650</span>
+<span class="linenos">651</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">652</span>        <span class="bp">self</span><span class="o">.</span><span class="n">world</span> <span class="o">=</span> <span class="n">World</span><span class="p">()</span>
+<span class="linenos">653</span>        <span class="bp">self</span><span class="o">.</span><span class="n">best</span> <span class="o">=</span> <span class="n">load_record</span><span class="p">()</span>
+<span class="linenos">654</span>
+<span class="linenos">655</span>    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Scene</span><span class="p">:</span>
+<span class="linenos">656</span>        <span class="k">if</span> <span class="n">decided</span><span class="p">():</span>
+<span class="linenos">657</span>            <span class="k">return</span> <span class="n">PlayScene</span><span class="p">()</span>
+<span class="linenos">658</span>        <span class="c1"># 背景として、操作なしの世界をゆっくり回して見せる</span>
+<span class="linenos">659</span>        <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">rig</span><span class="o">.</span><span class="n">yaw</span> <span class="o">+=</span> <span class="mf">0.3</span>
+<span class="linenos">660</span>        <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">Controls</span><span class="p">())</span>
+<span class="linenos">661</span>        <span class="k">return</span> <span class="bp">self</span>
+<span class="linenos">662</span>
+<span class="linenos">663</span>    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">664</span>        <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">)</span>
+<span class="linenos">665</span>        <span class="n">draw_text</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="s2">&quot;S K Y   C R Y S T A L&quot;</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="linenos">666</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">best</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">667</span>            <span class="n">draw_text</span><span class="p">(</span><span class="mi">66</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;BEST </span><span class="si">{</span><span class="n">format_time</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">best</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">668</span>        <span class="k">if</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">frame_count</span> <span class="o">%</span> <span class="mi">60</span> <span class="o">&lt;</span> <span class="mi">40</span><span class="p">:</span>
+<span class="linenos">669</span>            <span class="n">draw_text</span><span class="p">(</span><span class="mi">130</span><span class="p">,</span> <span class="s2">&quot;PRESS SPACE TO START&quot;</span><span class="p">)</span>
+<span class="linenos">670</span>        <span class="n">draw_text</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="s2">&quot;ARROWS: MOVE  SPACE: JUMP&quot;</span><span class="p">)</span>
+<span class="linenos">671</span>        <span class="n">draw_text</span><span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="s2">&quot;A/D: CAMERA  P: PAUSE&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>背景には、本編と同じ世界を操作なしで表示し、カメラだけを回す。素材を作らずに、どんなゲームかを伝えられる。操作方法もここに示す。</p>
+</section>
+<section id="id5">
+<h2><span class="section-number">14.4. </span>ゲーム本編<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-number">リスト 14.4 </span><span class="caption-text">ゲーム本編の場面（step6.py）</span><a class="headerlink" href="#id15" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">674</span><span class="k">class</span><span class="w"> </span><span class="nc">PlayScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+<span class="linenos">675</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;ゲーム本編。&quot;&quot;&quot;</span>
+<span class="linenos">676</span>
+<span class="linenos">677</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">678</span>        <span class="bp">self</span><span class="o">.</span><span class="n">world</span> <span class="o">=</span> <span class="n">World</span><span class="p">()</span>
+<span class="linenos">679</span>        <span class="bp">self</span><span class="o">.</span><span class="n">frames</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">680</span>        <span class="bp">self</span><span class="o">.</span><span class="n">paused</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="linenos">681</span>
+<span class="linenos">682</span>    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Scene</span><span class="p">:</span>
+<span class="linenos">683</span>        <span class="k">if</span> <span class="n">any_btnp</span><span class="p">(</span><span class="n">pyxel</span><span class="o">.</span><span class="n">KEY_P</span><span class="p">,</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">GAMEPAD1_BUTTON_START</span><span class="p">):</span>
+<span class="linenos">684</span>            <span class="bp">self</span><span class="o">.</span><span class="n">paused</span> <span class="o">=</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">paused</span>
+<span class="linenos">685</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">paused</span><span class="p">:</span>
+<span class="linenos">686</span>            <span class="k">return</span> <span class="bp">self</span>
+<span class="linenos">687</span>        <span class="bp">self</span><span class="o">.</span><span class="n">frames</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">688</span>        <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">read_controls</span><span class="p">())</span>
+<span class="linenos">689</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">cleared</span><span class="p">:</span>
+<span class="linenos">690</span>            <span class="k">return</span> <span class="n">ClearScene</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">frames</span><span class="p">)</span>
+<span class="linenos">691</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">lives</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">692</span>            <span class="k">return</span> <span class="n">GameOverScene</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+<span class="linenos">693</span>        <span class="k">return</span> <span class="bp">self</span>
+<span class="linenos">694</span>
+<span class="linenos">695</span>    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">696</span>        <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">)</span>
+<span class="linenos">697</span>        <span class="n">pyxel</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">698</span>        <span class="n">pyxel</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">&quot;LIFE&quot;</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+<span class="linenos">699</span>        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">lives</span><span class="p">):</span>
+<span class="linenos">700</span>            <span class="n">pyxel</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">24</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="linenos">701</span>        <span class="n">color</span> <span class="o">=</span> <span class="mi">10</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">goal</span><span class="o">.</span><span class="n">opened</span> <span class="k">else</span> <span class="mi">7</span>
+<span class="linenos">702</span>        <span class="n">pyxel</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;CRYSTAL </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">crystals</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">need</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span>
+<span class="linenos">703</span>        <span class="n">pyxel</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">format_time</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">frames</span><span class="p">),</span> <span class="mi">7</span><span class="p">)</span>
+<span class="linenos">704</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">paused</span><span class="p">:</span>
+<span class="linenos">705</span>            <span class="n">draw_text</span><span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="s2">&quot;PAUSE&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>一時停止は、<code class="docutils literal notranslate"><span class="pre">World.step</span></code> を呼ばないだけで実現できる。世界の状態を変える処理が、すべて <code class="docutils literal notranslate"><span class="pre">step</span></code> にまとまっているからである。描画は続くので、止まった世界の上に文字を重ねられる。</p>
+<p>ライフは <code class="docutils literal notranslate"><span class="pre">World</span></code> が持つ。敵に触れたときと落ちたときに <code class="docutils literal notranslate"><span class="pre">lose_life</span></code> を呼び、0 になったら <code class="docutils literal notranslate"><span class="pre">PlayScene</span></code> がゲームオーバーへ移る。</p>
+</section>
+<section id="id6">
+<h2><span class="section-number">14.5. </span>画面に情報を表示する<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>ライフや得点など、ゲームの世界とは別に画面へ重ねる表示を HUD と呼ぶ。3D の世界を描いた後に、2D の命令で描く。</p>
+<p>表示する情報は、判断に必要なものに絞る。背景の色によっては文字が読みにくくなるので、帯の上に置くか、縁取りをする。</p>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-number">リスト 14.5 </span><span class="caption-text">縁取りした文字（step6.py）</span><a class="headerlink" href="#id16" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">599</span><span class="k">def</span><span class="w"> </span><span class="nf">draw_text</span><span class="p">(</span><span class="n">y</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">7</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">600</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;縁取りした文字を画面の中央に描く。&quot;&quot;&quot;</span>
+<span class="linenos">601</span>    <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">WIDTH</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="o">*</span> <span class="mi">4</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+<span class="linenos">602</span>    <span class="k">for</span> <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="ow">in</span> <span class="p">((</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)):</span>
+<span class="linenos">603</span>        <span class="n">pyxel</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">dx</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">dy</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">604</span>    <span class="n">pyxel</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>縁取りは、暗い色の文字を上下左右に 1 ピクセルずらして描き、その上に明るい文字を重ねるだけである。Pyxel の標準の文字は幅が 4 ピクセルなので、文字数から中央の位置を計算できる。</p>
+<p>標準の文字は英数字と記号だけである。日本語を表示するには、<code class="docutils literal notranslate"><span class="pre">pyxel.Font</span></code> で日本語の文字を含むフォントを読み込む必要がある。</p>
+</section>
+<section id="id7">
+<h2><span class="section-number">14.6. </span>ゲームオーバーと結果<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-number">リスト 14.6 </span><span class="caption-text">ゲームオーバー画面（step6.py）</span><a class="headerlink" href="#id17" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">708</span><span class="k">class</span><span class="w"> </span><span class="nc">GameOverScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+<span class="linenos">709</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;ゲームオーバー画面。&quot;&quot;&quot;</span>
+<span class="linenos">710</span>
+<span class="linenos">711</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">play</span><span class="p">:</span> <span class="n">PlayScene</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">712</span>        <span class="bp">self</span><span class="o">.</span><span class="n">play</span> <span class="o">=</span> <span class="n">play</span>
+<span class="linenos">713</span>        <span class="bp">self</span><span class="o">.</span><span class="n">wait</span> <span class="o">=</span> <span class="mi">30</span>  <span class="c1"># 直前のジャンプ操作で飛ばさないための待ち時間</span>
+<span class="linenos">714</span>
+<span class="linenos">715</span>    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Scene</span><span class="p">:</span>
+<span class="linenos">716</span>        <span class="bp">self</span><span class="o">.</span><span class="n">wait</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">wait</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos">717</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">wait</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">decided</span><span class="p">():</span>
+<span class="linenos">718</span>            <span class="k">return</span> <span class="n">TitleScene</span><span class="p">()</span>
+<span class="linenos">719</span>        <span class="k">return</span> <span class="bp">self</span>
+<span class="linenos">720</span>
+<span class="linenos">721</span>    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">722</span>        <span class="bp">self</span><span class="o">.</span><span class="n">play</span><span class="o">.</span><span class="n">draw</span><span class="p">()</span>
+<span class="linenos">723</span>        <span class="n">draw_text</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="s2">&quot;GAME OVER&quot;</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="linenos">724</span>        <span class="n">draw_text</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="s2">&quot;PRESS SPACE&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">wait</span></code> は、誤操作を防ぐための待ち時間である。プレイヤーはジャンプキーを連打していることが多い。決定も同じキーなので、待ち時間がないと、画面を見る前にタイトルへ戻ってしまう。</p>
+<div class="literal-block-wrapper docutils container" id="id18">
+<div class="code-block-caption"><span class="caption-number">リスト 14.7 </span><span class="caption-text">全体を終えたときの画面（step6.py）</span><a class="headerlink" href="#id18" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">727</span><span class="k">class</span><span class="w"> </span><span class="nc">ClearScene</span><span class="p">(</span><span class="n">Scene</span><span class="p">):</span>
+<span class="linenos">728</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;全ステージを終えた画面。最短記録なら保存する。&quot;&quot;&quot;</span>
+<span class="linenos">729</span>
+<span class="linenos">730</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">frames</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">731</span>        <span class="n">best</span> <span class="o">=</span> <span class="n">load_record</span><span class="p">()</span>
+<span class="linenos">732</span>        <span class="bp">self</span><span class="o">.</span><span class="n">frames</span> <span class="o">=</span> <span class="n">frames</span>
+<span class="linenos">733</span>        <span class="bp">self</span><span class="o">.</span><span class="n">new_record</span> <span class="o">=</span> <span class="n">best</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">frames</span> <span class="o">&lt;</span> <span class="n">best</span>
+<span class="linenos">734</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">new_record</span><span class="p">:</span>
+<span class="linenos">735</span>            <span class="n">save_record</span><span class="p">(</span><span class="n">frames</span><span class="p">)</span>
+<span class="linenos">736</span>
+<span class="linenos">737</span>    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Scene</span><span class="p">:</span>
+<span class="linenos">738</span>        <span class="k">return</span> <span class="n">TitleScene</span><span class="p">()</span> <span class="k">if</span> <span class="n">decided</span><span class="p">()</span> <span class="k">else</span> <span class="bp">self</span>
+<span class="linenos">739</span>
+<span class="linenos">740</span>    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">741</span>        <span class="n">pyxel</span><span class="o">.</span><span class="n">cls</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">742</span>        <span class="n">draw_text</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="s2">&quot;CONGRATULATIONS!&quot;</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="linenos">743</span>        <span class="n">draw_text</span><span class="p">(</span><span class="mi">85</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;TIME </span><span class="si">{</span><span class="n">format_time</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">frames</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">744</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">new_record</span><span class="p">:</span>
+<span class="linenos">745</span>            <span class="n">draw_text</span><span class="p">(</span><span class="mi">97</span><span class="p">,</span> <span class="s2">&quot;NEW RECORD!&quot;</span><span class="p">,</span> <span class="mi">14</span><span class="p">)</span>
+<span class="linenos">746</span>        <span class="n">draw_text</span><span class="p">(</span><span class="mi">130</span><span class="p">,</span> <span class="s2">&quot;PRESS SPACE&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id8">
+<h2><span class="section-number">14.7. </span>記録を保存する<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>最短記録は、JSON 形式のファイルに保存する。</p>
+<div class="literal-block-wrapper docutils container" id="id19">
+<div class="code-block-caption"><span class="caption-number">リスト 14.8 </span><span class="caption-text">保存する場所（step6.py）</span><a class="headerlink" href="#id19" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">613</span><span class="k">def</span><span class="w"> </span><span class="nf">record_path</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="linenos">614</span>    <span class="k">return</span> <span class="n">Path</span><span class="p">(</span><span class="n">pyxel</span><span class="o">.</span><span class="n">user_data_dir</span><span class="p">(</span><span class="s2">&quot;sky_crystal&quot;</span><span class="p">,</span> <span class="s2">&quot;sky_crystal&quot;</span><span class="p">))</span> <span class="o">/</span> <span class="s2">&quot;record.json&quot;</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id20">
+<div class="code-block-caption"><span class="caption-number">リスト 14.9 </span><span class="caption-text">記録を読む（step6.py）</span><a class="headerlink" href="#id20" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">617</span><span class="k">def</span><span class="w"> </span><span class="nf">load_record</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">618</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;最短記録 (フレーム数) を読む。なければ None を返す。&quot;&quot;&quot;</span>
+<span class="linenos">619</span>    <span class="k">try</span><span class="p">:</span>
+<span class="linenos">620</span>        <span class="n">frames</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">record_path</span><span class="p">()</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">))[</span><span class="s2">&quot;best&quot;</span><span class="p">]</span>
+<span class="linenos">621</span>    <span class="k">except</span> <span class="p">(</span><span class="ne">OSError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">KeyError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
+<span class="linenos">622</span>        <span class="k">return</span> <span class="kc">None</span>
+<span class="linenos">623</span>    <span class="k">return</span> <span class="n">frames</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">frames</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id21">
+<div class="code-block-caption"><span class="caption-number">リスト 14.10 </span><span class="caption-text">記録を書く（step6.py）</span><a class="headerlink" href="#id21" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">626</span><span class="k">def</span><span class="w"> </span><span class="nf">save_record</span><span class="p">(</span><span class="n">frames</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">627</span>    <span class="k">try</span><span class="p">:</span>
+<span class="linenos">628</span>        <span class="n">record_path</span><span class="p">()</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">&quot;best&quot;</span><span class="p">:</span> <span class="n">frames</span><span class="p">}),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>
+<span class="linenos">629</span>    <span class="k">except</span> <span class="ne">OSError</span><span class="p">:</span>
+<span class="linenos">630</span>        <span class="k">pass</span>  <span class="c1"># 保存できなくてもゲームは続ける</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pyxel.user_data_dir</span></code> は、利用者ごとのデータを置くディレクトリを返し、なければ作る。プログラムと同じ場所に保存すると、書き込みが禁止されていて失敗することがある。</p>
+<p>ファイルは、存在しない、壊れている、手で書き換えられている、という場合がありうる。どの場合も記録がないものとして扱い、ゲームは止めない。記録がないことよりも、起動しないことの方がはるかに困るからである。</p>
+<p>なお、ブラウザ版では、ページを読み込み直すと保存した記録が消える。</p>
+<p>ダウンロード: <a class="reference download internal" download="" href="_downloads/dd9d377f0998d5360f9f476870fca8df/step6.py"><code class="xref download docutils literal notranslate"><span class="pre">step6.py</span></code></a></p>
+</section>
+<section id="id9">
+<h2><span class="section-number">14.8. </span>試してみよう<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>一時停止中に T キーを押すと、タイトルへ戻れるようにする。</p></li>
+<li><p>ライフが残り 1 になったら、ライフの表示を点滅させる。</p></li>
+</ol>
+</section>
+<section id="id10">
+<h2><span class="section-number">14.9. </span>まとめ<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>場面をクラスに分け、<code class="docutils literal notranslate"><span class="pre">update</span></code> が次の場面を返すようにする。</p></li>
+<li><p>世界を進める処理が 1 か所にまとまっていれば、一時停止は簡単に作れる。</p></li>
+<li><p>保存データは壊れうるものとして読み、失敗してもゲームを続ける。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch13_enemy.html" class="btn btn-neutral float-left" title="13. 敵を作る" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch15_stage.html" class="btn btn-neutral float-right" title="15. ステージを設計する" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

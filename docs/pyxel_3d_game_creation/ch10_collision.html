@@ -1,0 +1,386 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10. 地形と当たり判定 &mdash; Pyxel による 3D ゲーム作成入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f4ea6a43" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="11. カメラを作る" href="ch11_camera.html" />
+    <link rel="prev" title="9. プレイヤーを動かす" href="ch09_player.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Pyxel による 3D ゲーム作成入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_setup.html">1. Pyxel と環境構築</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_planning.html">2. ゲームの企画</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_basics.html">3. Pyxel の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_projection.html">4. 3D を画面に映す</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_faces.html">5. 面を描く</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_cube.html">6. Cube の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_vector.html">7. ベクトルと動き</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_matrix.html">8. 行列と回転</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_player.html">9. プレイヤーを動かす</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">10. 地形と当たり判定</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">10.1. 作るもの</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">10.2. 衝突を 3 段階で考える</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">10.3. 衝突形状を付ける</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">10.4. 更新の順序</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">10.5. 重なりを解消する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">10.6. 同時に複数の箱に触れたとき</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">10.7. 影を落とす</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">10.8. 落下と復帰</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">10.9. 試してみよう</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id11">10.10. まとめ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_camera.html">11. カメラを作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_gimmick.html">12. アイテムと仕掛け</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_enemy.html">13. 敵を作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_scene.html">14. ゲームの流れを作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_stage.html">15. ステージを設計する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_visual.html">16. 見た目を整える</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch17_sound.html">17. 音と演出</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch18_test.html">18. テストと調整</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch19_publish.html">19. 公開する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch20_model.html">20. 3D モデルを使う</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch21_physics.html">21. 物理演算を使う</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_next.html">22. 次のステップ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_api.html">Cube の API 早見表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_math.html">数式のまとめ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_trouble.html">困ったときは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_answers.html">「試してみよう」の解答例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_samples.html">サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Pyxel による 3D ゲーム作成入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">10. </span>地形と当たり判定</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">10. </span>地形と当たり判定<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2><span class="section-number">10.1. </span>作るもの<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>地面を、空に浮かぶ複数の島に置き換える。島に乗り、壁にぶつかり、落ちたら最初の島に戻るようにする。</p>
+<figure class="align-default" id="id12">
+<a class="pixel reference internal image-reference" href="_images/step2.png"><img alt="島から島へ跳び移る" class="pixel" src="_images/step2.png" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 10.1 </span><span class="caption-text">島から島へ跳び移る</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="go">&gt; pyxel run ch10_step2/step2.py</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2><span class="section-number">10.2. </span>衝突を 3 段階で考える<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>当たり判定は、次の 3 段階に分けると整理しやすい。</p>
+<ol class="arabic simple">
+<li><p><strong>検出</strong>: 2 つの形が重なっているかを調べる。</p></li>
+<li><p><strong>解消</strong>: 重なりがなくなるように位置を直す。</p></li>
+<li><p><strong>反応</strong>: 速度を変える、音を鳴らすなど、ゲームとしての結果を起こす。</p></li>
+</ol>
+<p>検出は Cube が行う。解消と反応は自分で書く。一見手間だが、「床では滑らず、壁では滑る」といった、ゲームに合わせた動きを作れる。</p>
+</section>
+<section id="id4">
+<h2><span class="section-number">10.3. </span>衝突形状を付ける<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>ノードの <code class="docutils literal notranslate"><span class="pre">collider</span></code> に <code class="docutils literal notranslate"><span class="pre">Collider</span></code> を設定すると、衝突の対象になる。見た目と衝突形状は別のものなので、複雑な見た目でも衝突形状は単純にできる。単純な形ほど動きが安定し、計算も速い。</p>
+<table class="docutils align-default" id="id13">
+<caption><span class="caption-number">表 10.1 </span><span class="caption-text">衝突形状の種類</span><a class="headerlink" href="#id13" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>指定</p></th>
+<th class="head"><p>形</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Collider(radius=6)</span></code></p></td>
+<td><p>球</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Collider(size=Vec3(w,</span> <span class="pre">h,</span> <span class="pre">d))</span></code></p></td>
+<td><p>箱</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Collider(size=Vec3(0,</span> <span class="pre">h,</span> <span class="pre">0),</span> <span class="pre">radius=r)</span></code></p></td>
+<td><p>カプセル（両端が丸い柱）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Collider(mesh=...)</span></code></p></td>
+<td><p>3D モデルの形</p></td>
+</tr>
+</tbody>
+</table>
+<p>島は箱、プレイヤーは球にする。球は、わずかな段差や箱の継ぎ目で引っかかりにくい。</p>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-number">リスト 10.1 </span><span class="caption-text">乗ったりぶつかったりできる箱（step2.py）</span><a class="headerlink" href="#id14" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">75</span><span class="k">class</span><span class="w"> </span><span class="nc">Block</span><span class="p">(</span><span class="n">Node</span><span class="p">):</span>
+<span class="linenos">76</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;乗ったりぶつかったりできる箱。位置は上面の中心で指定する。&quot;&quot;&quot;</span>
+<span class="linenos">77</span>
+<span class="linenos">78</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">top</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">11</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">79</span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+<span class="linenos">80</span>        <span class="bp">self</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="n">size</span>
+<span class="linenos">81</span>        <span class="bp">self</span><span class="o">.</span><span class="n">color</span> <span class="o">=</span> <span class="n">color</span>
+<span class="linenos">82</span>        <span class="bp">self</span><span class="o">.</span><span class="n">transform</span> <span class="o">=</span> <span class="n">Mat4</span><span class="o">.</span><span class="n">from_translation</span><span class="p">(</span><span class="n">top</span> <span class="o">-</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">size</span><span class="o">.</span><span class="n">y</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="linenos">83</span>        <span class="bp">self</span><span class="o">.</span><span class="n">collider</span> <span class="o">=</span> <span class="n">Collider</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">size</span><span class="p">,</span> <span class="n">mass</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="linenos">84</span>        <span class="bp">self</span><span class="o">.</span><span class="n">tags</span> <span class="o">=</span> <span class="p">{</span><span class="s2">&quot;ground&quot;</span><span class="p">}</span>
+<span class="linenos">85</span>
+<span class="linenos">86</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">87</span>        <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="n">Mat4</span><span class="o">.</span><span class="n">IDENTITY</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">mass=0</span></code> は「ぶつかられても動かない」ことを表す。<code class="docutils literal notranslate"><span class="pre">tags</span></code> はノードを分類する目印で、次の章でカメラが使う。位置を上面の中心で指定するのは、足場の配置では上面の高さが最も重要だからである。</p>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-number">リスト 10.2 </span><span class="caption-text">プレイヤーの衝突形状（step2.py）</span><a class="headerlink" href="#id15" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">93</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">world</span><span class="p">:</span> <span class="s2">&quot;World&quot;</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">94</span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+<span class="linenos">95</span>        <span class="bp">self</span><span class="o">.</span><span class="n">world</span> <span class="o">=</span> <span class="n">world</span>
+<span class="linenos">96</span>        <span class="c1"># 重力と減衰は自分で計算するので 0 にする</span>
+<span class="linenos">97</span>        <span class="bp">self</span><span class="o">.</span><span class="n">body</span> <span class="o">=</span> <span class="n">Collider</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="n">PLAYER_RADIUS</span><span class="p">,</span> <span class="n">mass</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">gravity</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">linear_damp</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">angular_damp</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="linenos">98</span>        <span class="bp">self</span><span class="o">.</span><span class="n">collider</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">body</span>
+<span class="linenos">99</span>        <span class="bp">self</span><span class="o">.</span><span class="n">respawn</span><span class="p">(</span><span class="n">start</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>Cube の物理演算は、現実に近い重力や空気抵抗も計算できる。しかし、プレイヤーの動きは自分で細かく決めたいので、0 にして働かないようにする。<code class="docutils literal notranslate"><span class="pre">body</span></code> という別名を付けたのは、型の検査のためである。<code class="docutils literal notranslate"><span class="pre">collider</span></code> は <code class="docutils literal notranslate"><span class="pre">None</span></code> にもなりうる型なので、使うたびに確認が必要になるが、<code class="docutils literal notranslate"><span class="pre">body</span></code> ならその必要がない。</p>
+<p>速度は <code class="docutils literal notranslate"><span class="pre">self.body.velocity</span></code> に入れる。位置は <code class="docutils literal notranslate"><span class="pre">World</span></code> の <code class="docutils literal notranslate"><span class="pre">update</span></code> の中で、Cube が速度に従って動かす。</p>
+</section>
+<section id="id5">
+<h2><span class="section-number">10.4. </span>更新の順序<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>根の <code class="docutils literal notranslate"><span class="pre">update</span></code> を 1 回呼ぶと、次の順に処理される。</p>
+<figure class="align-center" id="id16">
+<div class="graphviz"><img src="_images/graphviz-a35384427aa660b625c7bd9a5279559b37e9967e.png" alt="digraph {
+    rankdir=LR;
+    node [shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#eef4fb&quot;];
+    a [label=&quot;全ノードの\non_update&quot;];
+    b [label=&quot;速度に従って\n位置を動かす&quot;];
+    c [label=&quot;重なりを\n検出する&quot;];
+    d [label=&quot;重なった組の\non_collide&quot;];
+    a -&gt; b -&gt; c -&gt; d;
+}" class="graphviz" /></div>
+<figcaption>
+<p><span class="caption-number">図 10.2 </span><span class="caption-text">1 フレームの処理の順序</span><a class="headerlink" href="#id16" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>接地しているかどうかは、床との衝突が起きて初めて分かる。そこで、<code class="docutils literal notranslate"><span class="pre">on_update</span></code> の最後で <code class="docutils literal notranslate"><span class="pre">on_floor</span></code> を一度 <code class="docutils literal notranslate"><span class="pre">False</span></code> にし、床に触れたら <code class="docutils literal notranslate"><span class="pre">on_collide</span></code> で <code class="docutils literal notranslate"><span class="pre">True</span></code> に戻す。次のフレームの <code class="docutils literal notranslate"><span class="pre">on_update</span></code> は、この結果を使ってジャンプできるか判断する。</p>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-number">リスト 10.3 </span><span class="caption-text">速度を決め、接地の情報を消す（step2.py）</span><a class="headerlink" href="#id17" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">109</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_update</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">110</span>        <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="linenos">111</span>        <span class="bp">self</span><span class="o">.</span><span class="n">jump_and_fall</span><span class="p">()</span>
+<span class="linenos">112</span>
+<span class="linenos">113</span>        <span class="c1"># 接地の情報は、この後の on_collide で改めて設定する</span>
+<span class="linenos">114</span>        <span class="bp">self</span><span class="o">.</span><span class="n">on_floor</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="linenos">115</span>        <span class="bp">self</span><span class="o">.</span><span class="n">pushed</span> <span class="o">=</span> <span class="n">Vec3</span><span class="o">.</span><span class="n">ZERO</span>
+</pre></div>
+</div>
+</div>
+<p>床に立っている間も、毎フレーム重力で下向きの速度が付く。わずかに床へめり込むおかげで衝突が起き続け、接地していると分かる。</p>
+</section>
+<section id="id6">
+<h2><span class="section-number">10.5. </span>重なりを解消する<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">on_collide</span></code> には、ぶつかった相手と、接触の情報 <code class="docutils literal notranslate"><span class="pre">contact</span></code> が渡される。</p>
+<figure class="align-default" id="id18">
+<a class="reference internal image-reference" href="_images/collision.png"><img alt="法線とめり込み" src="_images/collision.png" style="width: 620px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 10.3 </span><span class="caption-text">法線とめり込み</span><a class="headerlink" href="#id18" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">contact.normal</span></code> は、自分が離れるべき向きを表す長さ 1 のベクトルである。<code class="docutils literal notranslate"><span class="pre">contact.depth</span></code> は、めり込んだ深さを表す。この向きへこの深さだけ動かせば、重なりが解消する。</p>
+<div class="literal-block-wrapper docutils container" id="id19">
+<div class="code-block-caption"><span class="caption-number">リスト 10.4 </span><span class="caption-text">床と壁への反応（step2.py）</span><a class="headerlink" href="#id19" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">138</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_collide</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Node</span><span class="p">,</span> <span class="n">contact</span><span class="p">:</span> <span class="n">Contact</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">139</span>        <span class="n">normal</span> <span class="o">=</span> <span class="n">contact</span><span class="o">.</span><span class="n">normal</span>
+<span class="linenos">140</span>        <span class="c1"># 別の面への押し戻しで、すでに動いた分を差し引く</span>
+<span class="linenos">141</span>        <span class="n">depth</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">contact</span><span class="o">.</span><span class="n">depth</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">pushed</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">normal</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos">142</span>        <span class="n">velocity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">velocity</span>
+<span class="linenos">143</span>        <span class="k">if</span> <span class="n">normal</span><span class="o">.</span><span class="n">y</span> <span class="o">&gt;</span> <span class="n">GROUND_NORMAL_Y</span> <span class="ow">and</span> <span class="n">velocity</span><span class="o">.</span><span class="n">y</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">144</span>            <span class="c1"># 床: 真上へ押し戻し、縦の速度を 0 にする</span>
+<span class="linenos">145</span>            <span class="bp">self</span><span class="o">.</span><span class="n">push</span><span class="p">(</span><span class="n">Vec3</span><span class="o">.</span><span class="n">UP</span> <span class="o">*</span> <span class="p">(</span><span class="n">depth</span> <span class="o">/</span> <span class="n">normal</span><span class="o">.</span><span class="n">y</span><span class="p">))</span>
+<span class="linenos">146</span>            <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">velocity</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="n">velocity</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">velocity</span><span class="o">.</span><span class="n">z</span><span class="p">)</span>
+<span class="linenos">147</span>            <span class="bp">self</span><span class="o">.</span><span class="n">on_floor</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="linenos">148</span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos">149</span>            <span class="c1"># 壁や天井: 面に垂直な向きへ押し戻し、面へ向かう速度だけを消す</span>
+<span class="linenos">150</span>            <span class="bp">self</span><span class="o">.</span><span class="n">push</span><span class="p">(</span><span class="n">normal</span> <span class="o">*</span> <span class="n">depth</span><span class="p">)</span>
+<span class="linenos">151</span>            <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">velocity</span> <span class="o">=</span> <span class="n">velocity</span> <span class="o">-</span> <span class="n">normal</span> <span class="o">*</span> <span class="nb">min</span><span class="p">(</span><span class="n">velocity</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">normal</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>法線の向きを見れば、相手が床か、壁か、天井かが分かる。床なら真上、壁なら水平、天井なら下を向く。</p>
+<p><strong>床の場合</strong>は、真上へ押し戻し、縦の速度を 0 にする。島の角に乗ると法線は斜めになる。このとき法線の向きへ押し戻すと、プレイヤーは少しずつ外へ滑り落ちる。真上へ押し戻せば、縁に立っていられる。斜めの法線では、真上へ動かす距離を <code class="docutils literal notranslate"><span class="pre">depth</span> <span class="pre">/</span> <span class="pre">normal.y</span></code> に伸ばすと重なりが解消する。</p>
+<p><strong>壁や天井の場合</strong>は、法線の向きへ押し戻し、速度のうち面へ向かう成分だけを消す。<code class="docutils literal notranslate"><span class="pre">velocity.dot(normal)</span></code> は、<a class="reference internal" href="ch07_vector.html"><span class="doc">第 7 章</span></a> で説明した「法線の向きの成分」である。面に沿う成分は残るので、壁へ斜めに走ると、止まらずに壁に沿って滑る。</p>
+</section>
+<section id="id7">
+<h2><span class="section-number">10.6. </span>同時に複数の箱に触れたとき<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>2 つの島の継ぎ目に立つと、両方の箱との接触が報告される。どちらのめり込みも、動かす前の位置で計算されている。そのまま 2 回押し戻すと、必要な量の 2 倍動き、プレイヤーが跳ねてしまう。</p>
+<figure class="align-default" id="id20">
+<a class="reference internal image-reference" href="_images/seam.png"><img alt="継ぎ目での押し戻し" src="_images/seam.png" style="width: 620px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 10.4 </span><span class="caption-text">継ぎ目での押し戻し</span><a class="headerlink" href="#id20" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>そこで、このフレームで動かした量を <code class="docutils literal notranslate"><span class="pre">pushed</span></code> に覚えておき、次の接触では、すでに動いた分をめり込みから差し引く。</p>
+</section>
+<section id="id8">
+<h2><span class="section-number">10.7. </span>影を落とす<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>3D のジャンプは、着地点が分かりにくい。画面は平面なので、空中にいるプレイヤーが奥にいるのか、上にいるのか、見ただけでは区別できないからである。真下に影を落とすと、この問題が大きく改善する。影は飾りではなく、遊ぶために必要な情報である。</p>
+<div class="literal-block-wrapper docutils container" id="id21">
+<div class="code-block-caption"><span class="caption-number">リスト 10.5 </span><span class="caption-text">プレイヤーと影を描く（step2.py）</span><a class="headerlink" href="#id21" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">158</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">159</span>        <span class="bp">self</span><span class="o">.</span><span class="n">sphere</span><span class="p">(</span><span class="n">Vec3</span><span class="o">.</span><span class="n">ZERO</span><span class="p">,</span> <span class="n">PLAYER_RADIUS</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
+<span class="linenos">160</span>        <span class="n">facing</span> <span class="o">=</span> <span class="n">Mat4</span><span class="o">.</span><span class="n">from_euler</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">heading</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="linenos">161</span>        <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="n">facing</span> <span class="o">*</span> <span class="n">Mat4</span><span class="o">.</span><span class="n">from_translation</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="n">PLAYER_RADIUS</span><span class="p">)),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="mi">7</span><span class="p">)</span>
+<span class="linenos">162</span>
+<span class="linenos">163</span>        <span class="c1"># 真下の面に丸い影を落とす</span>
+<span class="linenos">164</span>        <span class="bp">self</span><span class="o">.</span><span class="n">shaded</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="linenos">165</span>        <span class="bp">self</span><span class="o">.</span><span class="n">decal</span><span class="p">(</span><span class="mi">120</span><span class="p">)</span>
+<span class="linenos">166</span>        <span class="bp">self</span><span class="o">.</span><span class="n">dither</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="linenos">167</span>        <span class="bp">self</span><span class="o">.</span><span class="n">elli</span><span class="p">(</span><span class="n">FLAT</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">decal</span></code> は、すでに描いた面に図形を写す機能である。ここでは真下へ 120 までの範囲にある面へ、半透明の円を写す。描いた後の面にしか写せないので、<code class="docutils literal notranslate"><span class="pre">World</span></code> では島を先に、プレイヤーを最後に加える。</p>
+</section>
+<section id="id9">
+<h2><span class="section-number">10.8. </span>落下と復帰<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<p>決めた高さより下に落ちたら、最初の島に戻す。</p>
+<div class="literal-block-wrapper docutils container" id="id22">
+<div class="code-block-caption"><span class="caption-number">リスト 10.6 </span><span class="caption-text">世界の更新と、落下からの復帰（step2.py）</span><a class="headerlink" href="#id22" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">201</span>    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">controls</span><span class="p">:</span> <span class="n">Controls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">202</span><span class="w">        </span><span class="sd">&quot;&quot;&quot;世界を 1 フレーム進める。&quot;&quot;&quot;</span>
+<span class="linenos">203</span>        <span class="bp">self</span><span class="o">.</span><span class="n">controls</span> <span class="o">=</span> <span class="n">controls</span>
+<span class="linenos">204</span>        <span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
+<span class="linenos">205</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">player</span><span class="o">.</span><span class="n">transform</span><span class="o">.</span><span class="n">pos</span><span class="o">.</span><span class="n">y</span> <span class="o">&lt;</span> <span class="n">FALL_LIMIT</span><span class="p">:</span>
+<span class="linenos">206</span>            <span class="bp">self</span><span class="o">.</span><span class="n">player</span><span class="o">.</span><span class="n">respawn</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">)</span>
+<span class="linenos">207</span>        <span class="bp">self</span><span class="o">.</span><span class="n">follow</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id23">
+<div class="code-block-caption"><span class="caption-number">リスト 10.7 </span><span class="caption-text">開始位置に戻す（step2.py）</span><a class="headerlink" href="#id23" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">101</span>    <span class="k">def</span><span class="w"> </span><span class="nf">respawn</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">floor</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">102</span><span class="w">        </span><span class="sd">&quot;&quot;&quot;足元が floor になる位置で、止まった状態から始める。&quot;&quot;&quot;</span>
+<span class="linenos">103</span>        <span class="bp">self</span><span class="o">.</span><span class="n">transform</span> <span class="o">=</span> <span class="n">Mat4</span><span class="o">.</span><span class="n">from_translation</span><span class="p">(</span><span class="n">floor</span> <span class="o">+</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">PLAYER_RADIUS</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="linenos">104</span>        <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">velocity</span> <span class="o">=</span> <span class="n">Vec3</span><span class="o">.</span><span class="n">ZERO</span>
+<span class="linenos">105</span>        <span class="bp">self</span><span class="o">.</span><span class="n">on_floor</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="linenos">106</span>        <span class="bp">self</span><span class="o">.</span><span class="n">pushed</span> <span class="o">=</span> <span class="n">Vec3</span><span class="o">.</span><span class="n">ZERO</span>  <span class="c1"># このフレームで押し戻した量</span>
+<span class="linenos">107</span>        <span class="bp">self</span><span class="o">.</span><span class="n">heading</span> <span class="o">=</span> <span class="mf">0.0</span>
+</pre></div>
+</div>
+</div>
+<p>速さを 0 に戻すことを忘れると、復帰した直後に落下の勢いが残る。位置、速度、向きなど、戻すべき状態を 1 か所にまとめておくと、こうした抜けを防げる。</p>
+<p>ダウンロード: <a class="reference download internal" download="" href="_downloads/4dddabcb54ebb19aafc87d1a4c21ca3f/step2.py"><code class="xref download docutils literal notranslate"><span class="pre">step2.py</span></code></a></p>
+</section>
+<section id="id10">
+<h2><span class="section-number">10.9. </span>試してみよう<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">on_collide</span></code> で、床の場合も法線の向きへ押し戻すように変え、島の縁での動きを比べる。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">build</span></code> に島を 2 つ加える。跳べる距離は約 72 で、島の縁から縁までの間隔は 45 程度までにすると遊びやすい。</p></li>
+</ol>
+</section>
+<section id="id11">
+<h2><span class="section-number">10.10. </span>まとめ<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>当たり判定は、検出、解消、反応の 3 段階で考える。</p></li>
+<li><p>法線の向きで、床、壁、天井を見分ける。</p></li>
+<li><p>速度から面へ向かう成分だけを取り除くと、壁に沿って滑る。</p></li>
+<li><p>影は、3D のジャンプで着地点を伝える大切な手がかりである。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch09_player.html" class="btn btn-neutral float-left" title="9. プレイヤーを動かす" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch11_camera.html" class="btn btn-neutral float-right" title="11. カメラを作る" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

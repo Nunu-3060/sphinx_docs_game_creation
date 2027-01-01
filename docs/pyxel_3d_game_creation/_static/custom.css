@@ -1,0 +1,17 @@
+/* ゲーム画面を拡大・縮小したときにぼやけないようにする */
+img.pixel,
+video.pixel {
+  image-rendering: pixelated;
+  max-width: 100%;
+}
+
+/* 表のセル内で長い文字列を折り返す */
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+  white-space: normal;
+}
+
+.video-caption {
+  margin: 4px 0 24px;
+  font-size: 90%;
+}

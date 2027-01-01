@@ -1,0 +1,340 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>19. 公開する &mdash; Pyxel による 3D ゲーム作成入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f4ea6a43" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="20. 3D モデルを使う" href="ch20_model.html" />
+    <link rel="prev" title="18. テストと調整" href="ch18_test.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Pyxel による 3D ゲーム作成入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_setup.html">1. Pyxel と環境構築</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_planning.html">2. ゲームの企画</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_basics.html">3. Pyxel の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_projection.html">4. 3D を画面に映す</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_faces.html">5. 面を描く</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_cube.html">6. Cube の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_vector.html">7. ベクトルと動き</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_matrix.html">8. 行列と回転</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_player.html">9. プレイヤーを動かす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_collision.html">10. 地形と当たり判定</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_camera.html">11. カメラを作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_gimmick.html">12. アイテムと仕掛け</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_enemy.html">13. 敵を作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_scene.html">14. ゲームの流れを作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_stage.html">15. ステージを設計する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_visual.html">16. 見た目を整える</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch17_sound.html">17. 音と演出</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch18_test.html">18. テストと調整</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">19. 公開する</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">19.1. 作るもの</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">19.2. 公開の形を選ぶ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#pyxel">19.3. Pyxel アプリにまとめる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">19.4. ブラウザ版を作る</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">19.5. 初回の読み込み失敗に備える</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">19.6. 公開する場所</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">19.7. 実行ファイルを作る</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">19.8. 権利を確認する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">19.9. 公開前の確認</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">19.10. 試してみよう</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id11">19.11. まとめ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch20_model.html">20. 3D モデルを使う</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch21_physics.html">21. 物理演算を使う</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_next.html">22. 次のステップ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_api.html">Cube の API 早見表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_math.html">数式のまとめ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_trouble.html">困ったときは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_answers.html">「試してみよう」の解答例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_samples.html">サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Pyxel による 3D ゲーム作成入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">19. </span>公開する</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">19. </span>公開する<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2><span class="section-number">19.1. </span>作るもの<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>完成したゲームを、ほかの人が遊べる形にまとめて公開する。</p>
+</section>
+<section id="id3">
+<h2><span class="section-number">19.2. </span>公開の形を選ぶ<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id12">
+<caption><span class="caption-number">表 19.1 </span><span class="caption-text">公開の形</span><a class="headerlink" href="#id12" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 22.0%" />
+<col style="width: 24.0%" />
+<col style="width: 54.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>形</p></th>
+<th class="head"><p>作るコマンド</p></th>
+<th class="head"><p>特徴</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pyxel アプリ</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pyxel</span> <span class="pre">package</span></code></p></td>
+<td><p>1 つのファイルにまとまる。遊ぶには Pyxel が必要である。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ブラウザ版</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pyxel</span> <span class="pre">app2html</span></code></p></td>
+<td><p>リンクを開くだけで遊べる。インターネット接続が必要である。</p></td>
+</tr>
+<tr class="row-even"><td><p>実行ファイル</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pyxel</span> <span class="pre">app2exe</span></code></p></td>
+<td><p>Python のない PC でも遊べる。作った環境と同じ種類の OS でしか動かない。</p></td>
+</tr>
+</tbody>
+</table>
+<p>多くの人に試してもらうなら、ブラウザ版がよい。導入の手間がなく、スマートフォンでも開ける。</p>
+</section>
+<section id="pyxel">
+<h2><span class="section-number">19.3. </span>Pyxel アプリにまとめる<a class="headerlink" href="#pyxel" title="Link to this heading"></a></h2>
+<p>どの形で公開する場合も、まず Pyxel アプリ（<code class="docutils literal notranslate"><span class="pre">.pyxapp</span></code>）を作る。<code class="docutils literal notranslate"><span class="pre">examples</span></code> ディレクトリで、対象のディレクトリと、最初に実行するファイルを指定する。</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="go">&gt; pyxel package sky_crystal sky_crystal/sky_crystal.py</span>
+<span class="linenos">2</span><span class="go">&gt; pyxel play sky_crystal.pyxapp</span>
+</pre></div>
+</div>
+<p>1 行目でディレクトリの中身が <code class="docutils literal notranslate"><span class="pre">sky_crystal.pyxapp</span></code> にまとめられる。2 行目は動作の確認である。指定したディレクトリの中身はほぼすべて含まれるので、作業用のファイルや個人の情報を入れないように注意する。</p>
+</section>
+<section id="id4">
+<h2><span class="section-number">19.4. </span>ブラウザ版を作る<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="go">&gt; pyxel app2html sky_crystal.pyxapp</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">sky_crystal.html</span></code> ができる。手元で確かめるには、簡易の Web サーバーを起動し、ブラウザで <code class="docutils literal notranslate"><span class="pre">http://localhost:8000/sky_crystal.html</span></code> を開く。</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="go">&gt; python -m http.server</span>
+</pre></div>
+</div>
+<p>ブラウザ版には、次の違いがある。</p>
+<ul class="simple">
+<li><p>Pyxel の本体を実行時にインターネットから読み込むため、始まるまでに数秒から十数秒かかる。</p></li>
+<li><p>画面をクリックするか、画面に触れるまで始まらない。ブラウザは、操作される前に音を鳴らすことを禁じているためである。</p></li>
+<li><p>スマートフォンでは、画面に仮想のゲームパッドが表示される。ゲームパッドの操作に対応しておけば、そのまま遊べる。</p></li>
+<li><p>ページを読み込み直すと、保存した記録は消える。</p></li>
+</ul>
+</section>
+<section id="id5">
+<h2><span class="section-number">19.5. </span>初回の読み込み失敗に備える<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>著者の環境（Pyxel 3.0.8 と Chrome）では、初めてページを開いたときに限り、本体の読み込みに失敗して <code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">module</span> <span class="pre">named</span> <span class="pre">'pyxel'</span></code> と表示された。ページを読み込み直せば動くが、初めて訪れた人は、壊れていると思って去ってしまうかもしれない。</p>
+<p>本体のファイルの取得が途中で打ち切られることが原因だったので、失敗したら再試行する処理を HTML に加える。</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="go">&gt; python ch19_publish/add_retry.py sky_crystal.html</span>
+</pre></div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-number">リスト 19.1 </span><span class="caption-text">再試行の処理を加えるツール（add_retry.py）</span><a class="headerlink" href="#id13" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="sd">&quot;&quot;&quot;app2html で作った HTML に、読み込みに失敗したとき再試行する処理を加える。</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="sd">使い方:</span>
+<span class="linenos"> 4</span><span class="sd">    python add_retry.py sky_crystal.html</span>
+<span class="linenos"> 5</span><span class="sd">&quot;&quot;&quot;</span>
+<span class="linenos"> 6</span>
+<span class="linenos"> 7</span><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="linenos"> 8</span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="n">MARK</span> <span class="o">=</span> <span class="s2">&quot;&lt;!doctype html&gt;</span><span class="se">\n</span><span class="s2">&quot;</span>
+<span class="linenos">11</span><span class="n">SCRIPT</span> <span class="o">=</span> <span class="s2">&quot;&quot;&quot;&lt;script&gt;</span>
+<span class="linenos">12</span><span class="s2">// ファイルの取得に失敗したら、0.5 秒待って 3 回まで再試行する</span>
+<span class="linenos">13</span><span class="s2">const originalFetch = window.fetch.bind(window);</span>
+<span class="linenos">14</span><span class="s2">window.fetch = async (...args) =&gt; {</span>
+<span class="linenos">15</span><span class="s2">  for (let count = 0; ; count++) {</span>
+<span class="linenos">16</span><span class="s2">    try {</span>
+<span class="linenos">17</span><span class="s2">      return await originalFetch(...args);</span>
+<span class="linenos">18</span><span class="s2">    } catch (error) {</span>
+<span class="linenos">19</span><span class="s2">      if (count &gt;= 3) throw error;</span>
+<span class="linenos">20</span><span class="s2">      await new Promise((resolve) =&gt; setTimeout(resolve, 500));</span>
+<span class="linenos">21</span><span class="s2">    }</span>
+<span class="linenos">22</span><span class="s2">  }</span>
+<span class="linenos">23</span><span class="s2">};</span>
+<span class="linenos">24</span><span class="s2">&lt;/script&gt;</span>
+<span class="linenos">25</span><span class="s2">&quot;&quot;&quot;</span>
+<span class="linenos">26</span>
+<span class="linenos">27</span>
+<span class="linenos">28</span><span class="k">def</span><span class="w"> </span><span class="nf">add_retry</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">29</span>    <span class="n">html</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>
+<span class="linenos">30</span>    <span class="k">if</span> <span class="n">SCRIPT</span> <span class="ow">in</span> <span class="n">html</span><span class="p">:</span>
+<span class="linenos">31</span>        <span class="k">return</span>
+<span class="linenos">32</span>    <span class="k">if</span> <span class="ow">not</span> <span class="n">html</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="n">MARK</span><span class="p">):</span>
+<span class="linenos">33</span>        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;想定と異なる形式の HTML である: </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="linenos">34</span>    <span class="n">path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">MARK</span> <span class="o">+</span> <span class="n">SCRIPT</span> <span class="o">+</span> <span class="n">html</span><span class="o">.</span><span class="n">removeprefix</span><span class="p">(</span><span class="n">MARK</span><span class="p">),</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">&quot;utf-8&quot;</span><span class="p">)</span>
+<span class="linenos">35</span>
+<span class="linenos">36</span>
+<span class="linenos">37</span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">&quot;__main__&quot;</span><span class="p">:</span>
+<span class="linenos">38</span>    <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+<span class="linenos">39</span>        <span class="n">add_retry</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<p>ダウンロード: <a class="reference download internal" download="" href="_downloads/f0090d2952f541752ac1d04f355b63c8/add_retry.py"><code class="xref download docutils literal notranslate"><span class="pre">add_retry.py</span></code></a></p>
+<p>将来の Pyxel で解消されれば、この作業は不要になる。公開の前には、シークレットウィンドウなどの履歴のない状態で開き、初めて訪れた人と同じ条件で確かめるとよい。</p>
+</section>
+<section id="id6">
+<h2><span class="section-number">19.6. </span>公開する場所<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>HTML ファイルは、GitHub Pages や itch.io などのサービスに置けば公開できる。</p>
+<p>GitHub にソースコードを置いている場合は、Pyxel Web Launcher を使う方法もある。リポジトリの場所を指定した URL を開くだけで、変換せずに遊べる。</p>
+</section>
+<section id="id7">
+<h2><span class="section-number">19.7. </span>実行ファイルを作る<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="go">&gt; pip install &quot;pyxel[app2exe]==3.0.8&quot;</span>
+<span class="linenos">2</span><span class="go">&gt; pyxel app2exe sky_crystal.pyxapp</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">dist</span></code> ディレクトリに実行ファイルができる。Windows 用は Windows で、macOS 用は macOS で作る必要がある。署名のない実行ファイルは、開くときに OS やウイルス対策ソフトの警告が出ることがある。配布するページに、その旨を書いておくとよい。</p>
+</section>
+<section id="id8">
+<h2><span class="section-number">19.8. </span>権利を確認する<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id14">
+<caption><span class="caption-number">表 19.2 </span><span class="caption-text">公開の前に確認する権利</span><a class="headerlink" href="#id14" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>対象</p></th>
+<th class="head"><p>確認すること</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Pyxel</p></td>
+<td><p>MIT ライセンスである。商用でも無償で使える。Pyxel を含めて配布するときは、著作権表示とライセンスの文章を添える。</p></td>
+</tr>
+<tr class="row-odd"><td><p>素材</p></td>
+<td><p>画像、音、3D モデル、フォントごとに、再配布や改変の条件を確かめる。作者名の表示が必要なものもある。</p></td>
+</tr>
+<tr class="row-even"><td><p>題名</p></td>
+<td><p>既存の作品と同じ、または紛らわしい題名でないか調べる。</p></td>
+</tr>
+<tr class="row-odd"><td><p>自分のコード</p></td>
+<td><p>ソースコードを公開するなら、ライセンスを決めて明記する。明記しないと、ほかの人は自由に使えない。</p></td>
+</tr>
+</tbody>
+</table>
+<p>SKY CRYSTAL は、図形と MML だけで作ったので、外部の素材の権利を気にする必要がない。</p>
+</section>
+<section id="id9">
+<h2><span class="section-number">19.9. </span>公開前の確認<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>別の PC やブラウザで、最初から最後まで遊べるか。</p></li>
+<li><p>操作方法が、ゲームの中か公開するページに書かれているか。</p></li>
+<li><p>保存した記録がない状態で、初めて遊ぶ人と同じように始められるか。</p></li>
+<li><p>ゲームパッドとキーボードの両方で遊べるか。</p></li>
+<li><p>紹介文と、遊んでいるようすの分かる画像や動画があるか。</p></li>
+</ul>
+<p>画像は Alt + 1、動画は Alt + 3 で保存できる。公開した後に見つかった問題は、直して更新すればよい。完璧になるまで公開しないよりも、早く公開して反応を得る方が、次の作品にも生きる。</p>
+</section>
+<section id="id10">
+<h2><span class="section-number">19.10. </span>試してみよう<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>ブラウザ版を作り、手元の Web サーバーで動かす。</p></li>
+<li><p>紹介文を 3 文で書く。1 文目で、何をするゲームかを伝える。</p></li>
+</ol>
+</section>
+<section id="id11">
+<h2><span class="section-number">19.11. </span>まとめ<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>手軽に遊んでもらうなら、ブラウザ版が向いている。</p></li>
+<li><p>どの形でも、まず <code class="docutils literal notranslate"><span class="pre">pyxel</span> <span class="pre">package</span></code> で 1 つのファイルにまとめる。</p></li>
+<li><p>素材とライブラリの権利を、公開の前に確認する。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch18_test.html" class="btn btn-neutral float-left" title="18. テストと調整" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch20_model.html" class="btn btn-neutral float-right" title="20. 3D モデルを使う" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

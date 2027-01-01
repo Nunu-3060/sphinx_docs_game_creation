@@ -1,0 +1,291 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4. 3D を画面に映す &mdash; Pyxel による 3D ゲーム作成入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f4ea6a43" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="5. 面を描く" href="ch05_faces.html" />
+    <link rel="prev" title="3. Pyxel の基本" href="ch03_basics.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Pyxel による 3D ゲーム作成入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_setup.html">1. Pyxel と環境構築</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_planning.html">2. ゲームの企画</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_basics.html">3. Pyxel の基本</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">4. 3D を画面に映す</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">4.1. 作るもの</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">4.2. 3D の座標</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">4.3. 遠くのものは小さく見える</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">4.4. 視野角</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">4.5. 回転</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">4.6. 組み立てる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">4.7. 試してみよう</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">4.8. まとめ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_faces.html">5. 面を描く</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_cube.html">6. Cube の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_vector.html">7. ベクトルと動き</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_matrix.html">8. 行列と回転</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_player.html">9. プレイヤーを動かす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_collision.html">10. 地形と当たり判定</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_camera.html">11. カメラを作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_gimmick.html">12. アイテムと仕掛け</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_enemy.html">13. 敵を作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_scene.html">14. ゲームの流れを作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_stage.html">15. ステージを設計する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_visual.html">16. 見た目を整える</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch17_sound.html">17. 音と演出</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch18_test.html">18. テストと調整</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch19_publish.html">19. 公開する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch20_model.html">20. 3D モデルを使う</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch21_physics.html">21. 物理演算を使う</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_next.html">22. 次のステップ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_api.html">Cube の API 早見表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_math.html">数式のまとめ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_trouble.html">困ったときは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_answers.html">「試してみよう」の解答例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_samples.html">サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Pyxel による 3D ゲーム作成入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">4. </span>3D を画面に映す</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="d">
+<h1><span class="section-number">4. </span>3D を画面に映す<a class="headerlink" href="#d" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2><span class="section-number">4.1. </span>作るもの<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>3D の機能を使わず、2D の線を引く命令だけで立方体を描く。3D の点が画面のどこに映るかを自分で計算し、3D の仕組みを理解する。</p>
+<figure class="align-default" id="id9">
+<a class="pixel reference internal image-reference" href="_images/wireframe.png"><img alt="線だけで描いた立方体" class="pixel" src="_images/wireframe.png" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4.1 </span><span class="caption-text">線だけで描いた立方体</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<video class="pixel" controls muted loop playsinline preload="metadata" width="480" src="_static/wireframe.mp4"></video>
+<p class="video-caption">動画: 立方体を Y 軸まわりに回したようす</p><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="go">&gt; pyxel run ch04_wireframe/wireframe.py</span>
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h2><span class="section-number">4.2. </span>3D の座標<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>3D 空間の点は、x、y、z の 3 つの数で表す。本書では Cube に合わせて、右を +X、上を +Y、手前を +Z とする。奥へ進む向きは -Z である。</p>
+<figure class="align-default" id="id10">
+<a class="reference internal image-reference" href="_images/coordinates.png"><img alt="本書で使う 3D の座標系" src="_images/coordinates.png" style="width: 420px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4.2 </span><span class="caption-text">本書で使う 3D の座標系</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>2D の画面と違い、y は上へ行くほど増える。また、向きの決め方はツールによって異なる。ほかの資料を読むときは、まず座標系を確かめるとよい。</p>
+<p>立方体は、8 つの頂点と、それを結ぶ 12 本の辺で表せる。</p>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-number">リスト 4.1 </span><span class="caption-text">立方体のデータ（wireframe.py）</span><a class="headerlink" href="#id11" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">18</span><span class="c1"># 立方体の 8 頂点と、それを結ぶ 12 本の辺</span>
+<span class="linenos">19</span><span class="n">VERTICES</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Point</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span>
+<span class="linenos">20</span>    <span class="p">(</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">),</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">),</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">),</span>
+<span class="linenos">21</span>    <span class="p">(</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span>
+<span class="linenos">22</span><span class="p">]</span>
+<span class="linenos">23</span><span class="n">EDGES</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">),</span> <span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">7</span><span class="p">)]</span>
+<span class="linenos">24</span>
+<span class="linenos">25</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id3">
+<h2><span class="section-number">4.3. </span>遠くのものは小さく見える<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>カメラを原点に置き、-Z の向きを見ているとする。目の前に透明なスクリーンを立て、物体の各点とカメラを直線で結ぶと、直線がスクリーンと交わる所に像ができる。これを透視投影と呼ぶ。</p>
+<figure class="align-default" id="id12">
+<a class="reference internal image-reference" href="_images/projection.png"><img alt="横から見た透視投影" src="_images/projection.png" style="width: 600px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 4.3 </span><span class="caption-text">横から見た透視投影</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>図の 2 つの三角形は相似である。物体の高さを <span class="math notranslate nohighlight">\(y\)</span>、カメラからの奥行きを <span class="math notranslate nohighlight">\(d\)</span>、カメラからスクリーンまでの距離を <span class="math notranslate nohighlight">\(f\)</span> とすると、像の高さ <span class="math notranslate nohighlight">\(y'\)</span> は次の式で求まる。</p>
+<div class="math notranslate nohighlight">
+\[y' = f \, \frac{y}{d}\]</div>
+<p>横方向も同じである。つまり、<strong>奥行きで割る</strong>。これが「遠くのものは小さく見える」ことの正体であり、3D 表示の核心である。</p>
+</section>
+<section id="id4">
+<h2><span class="section-number">4.4. </span>視野角<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p><span class="math notranslate nohighlight">\(f\)</span> は焦点距離と呼ばれ、見える範囲の広さを決める。縦方向に見える角度を視野角 <span class="math notranslate nohighlight">\(\theta\)</span>、画面の高さを <span class="math notranslate nohighlight">\(h\)</span> とすると、次の関係がある。</p>
+<div class="math notranslate nohighlight">
+\[f = \frac{h / 2}{\tan(\theta / 2)}\]</div>
+<p>視野角を広げると <span class="math notranslate nohighlight">\(f\)</span> は小さくなり、広い範囲が小さく映る。狭めると望遠鏡のように拡大される。</p>
+<p>最後に、画面の中央を基準にし、上下を反転させて画面の座標に直す。</p>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-number">リスト 4.2 </span><span class="caption-text">3D の点を画面の座標に変換する（wireframe.py）</span><a class="headerlink" href="#id13" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">40</span><span class="k">def</span><span class="w"> </span><span class="nf">project</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="n">Point</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">41</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;カメラから見た位置を画面の座標に変換する。カメラは原点にあり、-Z を向く。&quot;&quot;&quot;</span>
+<span class="linenos">42</span>    <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">p</span>
+<span class="linenos">43</span>    <span class="n">depth</span> <span class="o">=</span> <span class="o">-</span><span class="n">z</span>
+<span class="linenos">44</span>    <span class="k">if</span> <span class="n">depth</span> <span class="o">&lt;</span> <span class="n">NEAR</span><span class="p">:</span>
+<span class="linenos">45</span>        <span class="k">return</span> <span class="kc">None</span>
+<span class="linenos">46</span>    <span class="n">focal</span> <span class="o">=</span> <span class="p">(</span><span class="n">HEIGHT</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">/</span> <span class="n">math</span><span class="o">.</span><span class="n">tan</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">FOV</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span>
+<span class="linenos">47</span>    <span class="k">return</span> <span class="n">WIDTH</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">focal</span> <span class="o">*</span> <span class="n">x</span> <span class="o">/</span> <span class="n">depth</span><span class="p">,</span> <span class="n">HEIGHT</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">focal</span> <span class="o">*</span> <span class="n">y</span> <span class="o">/</span> <span class="n">depth</span>
+</pre></div>
+</div>
+</div>
+<p>カメラの後ろにある点は、奥行きが負になり、割り算の結果が意味を持たない。奥行きが 0 に近い点も、値が極端に大きくなる。そのため、ある距離より手前の点は映さない。この境界をニアクリップ面と呼ぶ。</p>
+</section>
+<section id="id5">
+<h2><span class="section-number">4.5. </span>回転<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>Y 軸まわりの回転では、y は変わらず、x と z だけが変わる。角度 <span class="math notranslate nohighlight">\(\theta\)</span> だけ回した後の位置は次のとおりである。</p>
+<div class="math notranslate nohighlight">
+\[\begin{split}x' &amp;= x \cos\theta + z \sin\theta \\
+z' &amp;= -x \sin\theta + z \cos\theta\end{split}\]</div>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-number">リスト 4.3 </span><span class="caption-text">Y 軸まわりの回転（wireframe.py）</span><a class="headerlink" href="#id14" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">33</span><span class="k">def</span><span class="w"> </span><span class="nf">rotate_y</span><span class="p">(</span><span class="n">p</span><span class="p">:</span> <span class="n">Point</span><span class="p">,</span> <span class="n">degrees</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
+<span class="linenos">34</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;Y 軸まわりに回す。&quot;&quot;&quot;</span>
+<span class="linenos">35</span>    <span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">degrees</span><span class="p">)),</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">degrees</span><span class="p">))</span>
+<span class="linenos">36</span>    <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">p</span>
+<span class="linenos">37</span>    <span class="k">return</span> <span class="n">x</span> <span class="o">*</span> <span class="n">c</span> <span class="o">+</span> <span class="n">z</span> <span class="o">*</span> <span class="n">s</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="o">-</span><span class="n">x</span> <span class="o">*</span> <span class="n">s</span> <span class="o">+</span> <span class="n">z</span> <span class="o">*</span> <span class="n">c</span>
+</pre></div>
+</div>
+</div>
+<p>X 軸まわりの回転も同様で、x が変わらず、y と z が変わる。回転の式は <a class="reference internal" href="ch08_matrix.html"><span class="doc">第 8 章</span></a> で行列としてまとめ直す。</p>
+</section>
+<section id="id6">
+<h2><span class="section-number">4.6. </span>組み立てる<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-number">リスト 4.4 </span><span class="caption-text">立方体を描く（wireframe.py）</span><a class="headerlink" href="#id15" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">63</span>    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">64</span>        <span class="n">pyxel</span><span class="o">.</span><span class="n">cls</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">65</span>        <span class="n">points</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">66</span>        <span class="k">for</span> <span class="n">vertex</span> <span class="ow">in</span> <span class="n">VERTICES</span><span class="p">:</span>
+<span class="linenos">67</span>            <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">rotate_x</span><span class="p">(</span><span class="n">rotate_y</span><span class="p">(</span><span class="n">vertex</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">angle_y</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">angle_x</span><span class="p">)</span>
+<span class="linenos">68</span>            <span class="n">points</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">project</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">distance</span><span class="p">)))</span>
+<span class="linenos">69</span>        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">j</span> <span class="ow">in</span> <span class="n">EDGES</span><span class="p">:</span>
+<span class="linenos">70</span>            <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">points</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">points</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+<span class="linenos">71</span>            <span class="k">if</span> <span class="n">a</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">b</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">72</span>                <span class="n">pyxel</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="o">*</span><span class="n">a</span><span class="p">,</span> <span class="o">*</span><span class="n">b</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span>
+<span class="linenos">73</span>        <span class="n">pyxel</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;DISTANCE </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">distance</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">7</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>各頂点について、次の順に計算している。</p>
+<ol class="arabic simple">
+<li><p>立方体を、その中心のまわりに回す。</p></li>
+<li><p>z から距離を引いて、カメラの前方へ移す。</p></li>
+<li><p>奥行きで割って、画面の座標を求める。</p></li>
+</ol>
+<p>先に移動してから回すと、立方体はカメラのまわりを大きく回ってしまう。順序が結果を変えることは、<a class="reference internal" href="ch08_matrix.html"><span class="doc">第 8 章</span></a> でも取り上げる。</p>
+<p>ダウンロード: <a class="reference download internal" download="" href="_downloads/6aefc49c3e6a70e4dca8e1423999ac75/wireframe.py"><code class="xref download docutils literal notranslate"><span class="pre">wireframe.py</span></code></a></p>
+</section>
+<section id="id7">
+<h2><span class="section-number">4.7. </span>試してみよう<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">FOV</span></code> を 30 や 100 に変え、見え方を比べる。大きさがそろうように <code class="docutils literal notranslate"><span class="pre">distance</span></code> も調整すると、違いがよく分かる。</p></li>
+<li><p>頂点と辺のデータを、四角すい（ピラミッド）に置き換える。</p></li>
+</ol>
+</section>
+<section id="id8">
+<h2><span class="section-number">4.8. </span>まとめ<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>3D の点は、奥行きで割ることで画面の位置に変換できる。</p></li>
+<li><p>視野角は、見える範囲の広さと遠近感の強さを決める。</p></li>
+<li><p>回転してから移動するのと、移動してから回転するのとでは、結果が異なる。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch03_basics.html" class="btn btn-neutral float-left" title="3. Pyxel の基本" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch05_faces.html" class="btn btn-neutral float-right" title="5. 面を描く" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

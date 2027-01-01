@@ -1,0 +1,326 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>21. 物理演算を使う &mdash; Pyxel による 3D ゲーム作成入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f4ea6a43" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="22. 次のステップ" href="ch22_next.html" />
+    <link rel="prev" title="20. 3D モデルを使う" href="ch20_model.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Pyxel による 3D ゲーム作成入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_setup.html">1. Pyxel と環境構築</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_planning.html">2. ゲームの企画</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_basics.html">3. Pyxel の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_projection.html">4. 3D を画面に映す</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_faces.html">5. 面を描く</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_cube.html">6. Cube の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_vector.html">7. ベクトルと動き</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_matrix.html">8. 行列と回転</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_player.html">9. プレイヤーを動かす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_collision.html">10. 地形と当たり判定</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_camera.html">11. カメラを作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_gimmick.html">12. アイテムと仕掛け</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_enemy.html">13. 敵を作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_scene.html">14. ゲームの流れを作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_stage.html">15. ステージを設計する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_visual.html">16. 見た目を整える</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch17_sound.html">17. 音と演出</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch18_test.html">18. テストと調整</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch19_publish.html">19. 公開する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch20_model.html">20. 3D モデルを使う</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">21. 物理演算を使う</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">21.1. 作るもの</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">21.2. 自前の処理と物理演算</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">21.3. 性質を設定する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">21.4. 衝突に反応する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">21.5. 遊びに取り入れるときの注意</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">21.6. 試してみよう</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">21.7. まとめ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_next.html">22. 次のステップ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_api.html">Cube の API 早見表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_math.html">数式のまとめ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_trouble.html">困ったときは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_answers.html">「試してみよう」の解答例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_samples.html">サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Pyxel による 3D ゲーム作成入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">21. </span>物理演算を使う</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">21. </span>物理演算を使う<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2><span class="section-number">21.1. </span>作るもの<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>球を転がして、積み上げた箱を崩す。Cube の物理演算を使い、跳ね返りや転がりを計算させる。</p>
+<video class="pixel" controls muted loop playsinline preload="metadata" width="480" src="_static/marble.mp4"></video>
+<p class="video-caption">動画: 転がる球が箱の山を崩すようす</p><div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="go">&gt; pyxel run ch21_physics/marble.py</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2><span class="section-number">21.2. </span>自前の処理と物理演算<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>SKY CRYSTAL では、プレイヤーの動きを自分で計算した。物理演算は、物体の性質を設定し、動きの計算を任せる方法である。</p>
+<table class="docutils align-default" id="id9">
+<caption><span class="caption-number">表 21.1 </span><span class="caption-text">使い分け</span><a class="headerlink" href="#id9" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 24.0%" />
+<col style="width: 38.0%" />
+<col style="width: 38.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"></th>
+<th class="head"><p>自前の処理</p></th>
+<th class="head"><p>物理演算</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>得意なこと</p></td>
+<td><p>思いどおりの操作感</p></td>
+<td><p>予想できない、自然な動き</p></td>
+</tr>
+<tr class="row-odd"><td><p>苦手なこと</p></td>
+<td><p>多くの物体がぶつかり合う動き</p></td>
+<td><p>正確に決まった動き</p></td>
+</tr>
+<tr class="row-even"><td><p>例</p></td>
+<td><p>プレイヤー、敵、動く床</p></td>
+<td><p>崩れる箱、転がる岩、飛び散る破片</p></td>
+</tr>
+</tbody>
+</table>
+<p>プレイヤーに物理演算を使うと、坂で滑る、角で回転するなど、現実的だが操作しにくい動きになりやすい。両方を使い、役割を分けるのがよい。</p>
+</section>
+<section id="id4">
+<h2><span class="section-number">21.3. </span>性質を設定する<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<table class="docutils align-default" id="id10">
+<caption><span class="caption-number">表 21.2 </span><span class="caption-text"><code class="docutils literal notranslate"><span class="pre">Collider</span></code> の主な性質</span><a class="headerlink" href="#id10" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mass</span></code></p></td>
+<td><p>質量。重いものほど、ぶつかっても動きにくい。0 なら動かない</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">gravity</span></code></p></td>
+<td><p>重力。標準は 9.8</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">restitution</span></code></p></td>
+<td><p>反発。0 なら跳ねず、1 に近いほどよく跳ねる</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">friction</span></code></p></td>
+<td><p>摩擦。大きいほど滑りにくい</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rolls</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> なら、衝突による回転も計算する</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">linear_damp</span></code>、<code class="docutils literal notranslate"><span class="pre">angular_damp</span></code></p></td>
+<td><p>速度と回転の、時間による減衰</p></td>
+</tr>
+</tbody>
+</table>
+<div class="literal-block-wrapper docutils container" id="id11">
+<div class="code-block-caption"><span class="caption-number">リスト 21.1 </span><span class="caption-text">球、箱、床を置く（marble.py）</span><a class="headerlink" href="#id11" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">39</span><span class="k">class</span><span class="w"> </span><span class="nc">World</span><span class="p">(</span><span class="n">Node</span><span class="p">):</span>
+<span class="linenos">40</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">41</span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+<span class="linenos">42</span>        <span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+<span class="linenos">43</span>        <span class="n">camera</span><span class="o">.</span><span class="n">clear_color</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="linenos">44</span>        <span class="n">camera</span><span class="o">.</span><span class="n">transform</span> <span class="o">=</span> <span class="n">Mat4</span><span class="o">.</span><span class="n">look_at</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="mi">150</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">))</span>
+<span class="linenos">45</span>        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">camera</span>
+<span class="linenos">46</span>        <span class="bp">self</span><span class="o">.</span><span class="n">shading</span> <span class="o">=</span> <span class="n">Shading</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">pyxel</span><span class="o">.</span><span class="n">colors</span><span class="p">))</span>
+<span class="linenos">47</span>
+<span class="linenos">48</span>        <span class="bp">self</span><span class="o">.</span><span class="n">add_child</span><span class="p">(</span><span class="n">Body</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Collider</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">160</span><span class="p">),</span> <span class="n">mass</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">friction</span><span class="o">=</span><span class="mf">0.8</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="linenos">49</span>        <span class="bp">self</span><span class="o">.</span><span class="n">marble</span> <span class="o">=</span> <span class="n">Body</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">50</span><span class="p">),</span> <span class="n">Collider</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">mass</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">rolls</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">restitution</span><span class="o">=</span><span class="mf">0.4</span><span class="p">),</span> <span class="mi">8</span><span class="p">)</span>
+<span class="linenos">50</span>        <span class="bp">self</span><span class="o">.</span><span class="n">add_child</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">marble</span><span class="p">)</span>
+<span class="linenos">51</span>        <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+<span class="linenos">52</span>            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span> <span class="o">-</span> <span class="n">row</span><span class="p">):</span>
+<span class="linenos">53</span>                <span class="n">x</span> <span class="o">=</span> <span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="p">(</span><span class="mi">2</span> <span class="o">-</span> <span class="n">row</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="o">*</span> <span class="mi">15</span>
+<span class="linenos">54</span>                <span class="bp">self</span><span class="o">.</span><span class="n">drop_box</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">7</span> <span class="o">+</span> <span class="n">row</span> <span class="o">*</span> <span class="mi">14</span><span class="p">,</span> <span class="o">-</span><span class="mi">30</span><span class="p">))</span>
+<span class="linenos">55</span>
+<span class="linenos">56</span>    <span class="k">def</span><span class="w"> </span><span class="nf">drop_box</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">57</span>        <span class="n">collider</span> <span class="o">=</span> <span class="n">Collider</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">14</span><span class="p">),</span> <span class="n">mass</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">rolls</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">restitution</span><span class="o">=</span><span class="mf">0.1</span><span class="p">,</span> <span class="n">friction</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="linenos">58</span>        <span class="bp">self</span><span class="o">.</span><span class="n">add_child</span><span class="p">(</span><span class="n">Body</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">collider</span><span class="p">,</span> <span class="mi">9</span> <span class="o">+</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">)</span> <span class="o">%</span> <span class="mi">3</span><span class="p">))</span>
+<span class="linenos">59</span>
+<span class="linenos">60</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_update</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">61</span>        <span class="n">push</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span>
+<span class="linenos">62</span>            <span class="n">pyxel</span><span class="o">.</span><span class="n">btn</span><span class="p">(</span><span class="n">pyxel</span><span class="o">.</span><span class="n">KEY_RIGHT</span><span class="p">)</span> <span class="o">-</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">btn</span><span class="p">(</span><span class="n">pyxel</span><span class="o">.</span><span class="n">KEY_LEFT</span><span class="p">),</span>
+<span class="linenos">63</span>            <span class="mi">0</span><span class="p">,</span>
+<span class="linenos">64</span>            <span class="n">pyxel</span><span class="o">.</span><span class="n">btn</span><span class="p">(</span><span class="n">pyxel</span><span class="o">.</span><span class="n">KEY_DOWN</span><span class="p">)</span> <span class="o">-</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">btn</span><span class="p">(</span><span class="n">pyxel</span><span class="o">.</span><span class="n">KEY_UP</span><span class="p">),</span>
+<span class="linenos">65</span>        <span class="p">)</span>
+<span class="linenos">66</span>        <span class="bp">self</span><span class="o">.</span><span class="n">marble</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">velocity</span> <span class="o">+=</span> <span class="n">push</span> <span class="o">*</span> <span class="n">PUSH</span>
+<span class="linenos">67</span>        <span class="k">if</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">btnp</span><span class="p">(</span><span class="n">pyxel</span><span class="o">.</span><span class="n">KEY_SPACE</span><span class="p">):</span>
+<span class="linenos">68</span>            <span class="bp">self</span><span class="o">.</span><span class="n">drop_box</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="n">pyxel</span><span class="o">.</span><span class="n">rndf</span><span class="p">(</span><span class="o">-</span><span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="mi">80</span><span class="p">,</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">rndf</span><span class="p">(</span><span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="mi">20</span><span class="p">)))</span>
+<span class="linenos">69</span>        <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">:</span>
+<span class="linenos">70</span>            <span class="k">if</span> <span class="n">child</span><span class="o">.</span><span class="n">transform</span><span class="o">.</span><span class="n">pos</span><span class="o">.</span><span class="n">y</span> <span class="o">&lt;</span> <span class="o">-</span><span class="mi">200</span><span class="p">:</span>
+<span class="linenos">71</span>                <span class="n">child</span><span class="o">.</span><span class="n">destroy</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<p>Cube の重力は、長さ 100 を 1 m とみなして計算される。この球の直径 20 は 20 cm に当たり、小さなものが落ちる速い動きになる。ゆったりした動きにしたければ、<code class="docutils literal notranslate"><span class="pre">gravity</span></code> を小さくする。</p>
+</section>
+<section id="id5">
+<h2><span class="section-number">21.4. </span>衝突に反応する<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>Cube は、衝突による速度の変化を計算するところまで行う。位置と速度に反映するのは、自分の役目である。</p>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-number">リスト 21.2 </span><span class="caption-text">物理演算で動く物体（marble.py）</span><a class="headerlink" href="#id12" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">12</span><span class="k">class</span><span class="w"> </span><span class="nc">Body</span><span class="p">(</span><span class="n">Node</span><span class="p">):</span>
+<span class="linenos">13</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;物理演算で動く物体。mass が 0 なら動かない。&quot;&quot;&quot;</span>
+<span class="linenos">14</span>
+<span class="linenos">15</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">collider</span><span class="p">:</span> <span class="n">Collider</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">16</span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+<span class="linenos">17</span>        <span class="bp">self</span><span class="o">.</span><span class="n">transform</span> <span class="o">=</span> <span class="n">Mat4</span><span class="o">.</span><span class="n">from_translation</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span>
+<span class="linenos">18</span>        <span class="bp">self</span><span class="o">.</span><span class="n">body</span> <span class="o">=</span> <span class="n">collider</span>
+<span class="linenos">19</span>        <span class="bp">self</span><span class="o">.</span><span class="n">collider</span> <span class="o">=</span> <span class="n">collider</span>
+<span class="linenos">20</span>        <span class="bp">self</span><span class="o">.</span><span class="n">color</span> <span class="o">=</span> <span class="n">color</span>
+<span class="linenos">21</span>
+<span class="linenos">22</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_collide</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Node</span><span class="p">,</span> <span class="n">contact</span><span class="p">:</span> <span class="n">Contact</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">23</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">mass</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">24</span>            <span class="k">return</span>
+<span class="linenos">25</span>        <span class="c1"># 計算済みの補正量を、位置・速度・角速度に反映する</span>
+<span class="linenos">26</span>        <span class="bp">self</span><span class="o">.</span><span class="n">transform</span> <span class="o">=</span> <span class="n">Mat4</span><span class="o">.</span><span class="n">from_translation</span><span class="p">(</span><span class="n">contact</span><span class="o">.</span><span class="n">normal</span> <span class="o">*</span> <span class="n">contact</span><span class="o">.</span><span class="n">depth</span><span class="p">)</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">transform</span>
+<span class="linenos">27</span>        <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">velocity</span> <span class="o">+=</span> <span class="n">contact</span><span class="o">.</span><span class="n">delta_velocity</span>
+<span class="linenos">28</span>        <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">angular_velocity</span> <span class="o">+=</span> <span class="n">contact</span><span class="o">.</span><span class="n">delta_angular_velocity</span>
+<span class="linenos">29</span>
+<span class="linenos">30</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">31</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">radius</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">32</span>            <span class="bp">self</span><span class="o">.</span><span class="n">sphere</span><span class="p">(</span><span class="n">Vec3</span><span class="o">.</span><span class="n">ZERO</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">radius</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="p">)</span>
+<span class="linenos">33</span>            <span class="c1"># 回転が見えるように、球の表面へ目印を付ける</span>
+<span class="linenos">34</span>            <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="n">Mat4</span><span class="o">.</span><span class="n">IDENTITY</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">radius</span> <span class="o">*</span> <span class="mf">2.05</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="mi">7</span><span class="p">)</span>
+<span class="linenos">35</span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos">36</span>            <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="n">Mat4</span><span class="o">.</span><span class="n">IDENTITY</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><a class="reference internal" href="ch10_collision.html"><span class="doc">第 10 章</span></a> では、法線と深さを使って自分で速度を決めた。ここでは、質量、反発、摩擦から計算された <code class="docutils literal notranslate"><span class="pre">delta_velocity</span></code> と <code class="docutils literal notranslate"><span class="pre">delta_angular_velocity</span></code> を、そのまま加える。反映を自分で書くので「強くぶつかったら壊れる」といった処理も、ここに加えられる。</p>
+<p>球を動かすときは、位置ではなく速度を変える。位置を直接変えると、ほかの物体にめり込んだり、勢いが伝わらなかったりする。</p>
+</section>
+<section id="id6">
+<h2><span class="section-number">21.5. </span>遊びに取り入れるときの注意<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>結果が毎回変わる</strong>。わずかな違いで、箱の崩れ方は大きく変わる。攻略に必ず必要な足場を、物理演算に任せない。</p></li>
+<li><p><strong>行き詰まりが起こりうる</strong>。大事なものが隅にはまり、進めなくなることがある。最初からやり直す手段を必ず用意する。</p></li>
+<li><p><strong>数が増えると重くなる</strong>。動く物体どうしの衝突は、数が増えると急に増える。画面の外へ落ちたものは <code class="docutils literal notranslate"><span class="pre">destroy</span></code> で取り除く。</p></li>
+</ul>
+<p>ダウンロード: <a class="reference download internal" download="" href="_downloads/7bb43ff9da2cef3863badb1a4c90b311/marble.py"><code class="xref download docutils literal notranslate"><span class="pre">marble.py</span></code></a></p>
+</section>
+<section id="id7">
+<h2><span class="section-number">21.6. </span>試してみよう<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">restitution</span></code> を 0.9 にした箱を混ぜ、動きの違いを見る。</p></li>
+<li><p>球で箱をすべて床から落とすまでの時間を競うゲームにする。</p></li>
+</ol>
+</section>
+<section id="id8">
+<h2><span class="section-number">21.7. </span>まとめ<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>物理演算は、多くの物体がぶつかり合う動きに向いている。</p></li>
+<li><p>質量、反発、摩擦を設定し、計算された変化を <code class="docutils literal notranslate"><span class="pre">on_collide</span></code> で反映する。</p></li>
+<li><p>攻略に欠かせない部分は、結果が決まっている自前の処理で作る。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch20_model.html" class="btn btn-neutral float-left" title="20. 3D モデルを使う" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch22_next.html" class="btn btn-neutral float-right" title="22. 次のステップ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

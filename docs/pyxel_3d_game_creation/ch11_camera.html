@@ -1,0 +1,319 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>11. カメラを作る &mdash; Pyxel による 3D ゲーム作成入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f4ea6a43" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="12. アイテムと仕掛け" href="ch12_gimmick.html" />
+    <link rel="prev" title="10. 地形と当たり判定" href="ch10_collision.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Pyxel による 3D ゲーム作成入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_setup.html">1. Pyxel と環境構築</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_planning.html">2. ゲームの企画</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_basics.html">3. Pyxel の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_projection.html">4. 3D を画面に映す</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_faces.html">5. 面を描く</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_cube.html">6. Cube の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_vector.html">7. ベクトルと動き</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_matrix.html">8. 行列と回転</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_player.html">9. プレイヤーを動かす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_collision.html">10. 地形と当たり判定</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">11. カメラを作る</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">11.1. 作るもの</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">11.2. カメラは遊びやすさを決める</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">11.3. なめらかに追う</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">11.4. カメラを回す</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">11.5. カメラを基準に移動する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">11.6. 壁に遮られたとき</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">11.7. 世界に組み込む</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">11.8. 試してみよう</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">11.9. まとめ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_gimmick.html">12. アイテムと仕掛け</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_enemy.html">13. 敵を作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_scene.html">14. ゲームの流れを作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_stage.html">15. ステージを設計する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_visual.html">16. 見た目を整える</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch17_sound.html">17. 音と演出</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch18_test.html">18. テストと調整</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch19_publish.html">19. 公開する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch20_model.html">20. 3D モデルを使う</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch21_physics.html">21. 物理演算を使う</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_next.html">22. 次のステップ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_api.html">Cube の API 早見表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_math.html">数式のまとめ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_trouble.html">困ったときは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_answers.html">「試してみよう」の解答例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_samples.html">サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Pyxel による 3D ゲーム作成入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">11. </span>カメラを作る</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">11. </span>カメラを作る<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2><span class="section-number">11.1. </span>作るもの<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>プレイヤーをなめらかに追い、左右に回せるカメラを作る。壁に遮られたときは、自動的に近づくようにする。</p>
+<figure class="align-default" id="id11">
+<a class="pixel reference internal image-reference" href="_images/step3.png"><img alt="カメラを回して斜めから見たようす" class="pixel" src="_images/step3.png" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 11.1 </span><span class="caption-text">カメラを回して斜めから見たようす</span><a class="headerlink" href="#id11" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="go">&gt; pyxel run ch11_step3/step3.py</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2><span class="section-number">11.2. </span>カメラは遊びやすさを決める<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>前章のカメラは、プレイヤーとの位置関係が固定されていた。これには 3 つの問題がある。</p>
+<ul class="simple">
+<li><p>プレイヤーが跳ぶたびに、画面全体が激しく上下する。</p></li>
+<li><p>進む先が横にあると、足場までの距離をつかみにくい。</p></li>
+<li><p>壁の向こう側に回ると、プレイヤーが見えなくなる。</p></li>
+</ul>
+<p>3D ゲームの遊びやすさは、カメラに大きく左右される。プレイヤーが意識しないのが、よいカメラである。</p>
+<p>カメラの処理は <code class="docutils literal notranslate"><span class="pre">CameraRig</span></code> というクラスにまとめる。リグとは、カメラを載せる台のことである。</p>
+<div class="literal-block-wrapper docutils container" id="id12">
+<div class="code-block-caption"><span class="caption-number">リスト 11.1 </span><span class="caption-text">カメラの設定と状態（step3.py）</span><a class="headerlink" href="#id12" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">185</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">focus</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">186</span>        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+<span class="linenos">187</span>        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">clear_color</span> <span class="o">=</span> <span class="mi">6</span>
+<span class="linenos">188</span>        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">near</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="linenos">189</span>        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">far</span> <span class="o">=</span> <span class="mi">2000</span>
+<span class="linenos">190</span>        <span class="bp">self</span><span class="o">.</span><span class="n">yaw</span> <span class="o">=</span> <span class="mf">0.0</span>
+<span class="linenos">191</span>        <span class="bp">self</span><span class="o">.</span><span class="n">target</span> <span class="o">=</span> <span class="n">focus</span>
+<span class="linenos">192</span>        <span class="bp">self</span><span class="o">.</span><span class="n">distance</span> <span class="o">=</span> <span class="mf">1.0</span>  <span class="c1"># 遮蔽物がないときの距離に対する割合</span>
+</pre></div>
+</div>
+</div>
+</section>
+<section id="id4">
+<h2><span class="section-number">11.3. </span>なめらかに追う<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>カメラの注目点 <code class="docutils literal notranslate"><span class="pre">target</span></code> を、プレイヤーの位置へ、差の 12 % ずつ近づける。</p>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-number">リスト 11.2 </span><span class="caption-text">カメラの更新（step3.py）</span><a class="headerlink" href="#id13" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">204</span>    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">world</span><span class="p">:</span> <span class="s2">&quot;World&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">205</span>        <span class="n">focus</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">player</span><span class="o">.</span><span class="n">transform</span><span class="o">.</span><span class="n">pos</span>
+<span class="linenos">206</span>        <span class="bp">self</span><span class="o">.</span><span class="n">yaw</span> <span class="o">-=</span> <span class="n">world</span><span class="o">.</span><span class="n">controls</span><span class="o">.</span><span class="n">turn</span> <span class="o">*</span> <span class="n">CAMERA_TURN_SPEED</span>
+<span class="linenos">207</span>        <span class="bp">self</span><span class="o">.</span><span class="n">target</span> <span class="o">+=</span> <span class="p">(</span><span class="n">focus</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">target</span><span class="p">)</span> <span class="o">*</span> <span class="n">CAMERA_FOLLOW</span>
+<span class="linenos">208</span>
+<span class="linenos">209</span>        <span class="n">offset</span> <span class="o">=</span> <span class="n">Vec3</span><span class="o">.</span><span class="n">UP</span> <span class="o">*</span> <span class="n">CAMERA_HEIGHT</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">forward</span> <span class="o">*</span> <span class="n">CAMERA_DISTANCE</span>
+<span class="linenos">210</span>        <span class="n">limit</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">free_ratio</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">offset</span><span class="p">)</span>
+<span class="linenos">211</span>        <span class="c1"># 遮られたらすぐ近づき、開けたらゆっくり離れる</span>
+<span class="linenos">212</span>        <span class="bp">self</span><span class="o">.</span><span class="n">distance</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">limit</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">distance</span> <span class="o">+</span> <span class="mf">0.02</span><span class="p">)</span>
+<span class="linenos">213</span>        <span class="n">eye</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">target</span> <span class="o">+</span> <span class="n">offset</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">distance</span>
+<span class="linenos">214</span>        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">transform</span> <span class="o">=</span> <span class="n">Mat4</span><span class="o">.</span><span class="n">look_at</span><span class="p">(</span><span class="n">eye</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">target</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>離れているほど速く、近いほどゆっくり追うので、動き始めと止まり際がなめらかになる。プレイヤーが最高速で走り続けると、注目点は少し遅れて付いていく。遅れの大きさは、1 フレームに進む距離 1.5 を割合 0.12 で割った 12.5 から、1 フレーム分を除いた約 11 で一定になる。</p>
+<p>カメラの向きにも同じ処理をすると、遅れが重なって酔いやすい。ここでは、注目点だけをなめらかにし、注目点とカメラの位置関係はそのまま保つ。</p>
+</section>
+<section id="id5">
+<h2><span class="section-number">11.4. </span>カメラを回す<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>カメラの向きは、角度 <code class="docutils literal notranslate"><span class="pre">yaw</span></code> だけで表す。0 度のとき、カメラは手前（+Z）側から奥（-Z）を見る。</p>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-number">リスト 11.3 </span><span class="caption-text">画面の右の向き（step3.py）</span><a class="headerlink" href="#id14" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">194</span>    <span class="nd">@property</span>
+<span class="linenos">195</span>    <span class="k">def</span><span class="w"> </span><span class="nf">right</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vec3</span><span class="p">:</span>
+<span class="linenos">196</span><span class="w">        </span><span class="sd">&quot;&quot;&quot;画面の右に当たる水平な向き。&quot;&quot;&quot;</span>
+<span class="linenos">197</span>        <span class="k">return</span> <span class="n">Vec3</span><span class="p">(</span><span class="n">pyxel</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">yaw</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">pyxel</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">yaw</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-number">リスト 11.4 </span><span class="caption-text">画面の奥の向き（step3.py）</span><a class="headerlink" href="#id15" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">199</span>    <span class="nd">@property</span>
+<span class="linenos">200</span>    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vec3</span><span class="p">:</span>
+<span class="linenos">201</span><span class="w">        </span><span class="sd">&quot;&quot;&quot;画面の奥に当たる水平な向き。&quot;&quot;&quot;</span>
+<span class="linenos">202</span>        <span class="k">return</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">-</span><span class="n">pyxel</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">yaw</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="n">pyxel</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">yaw</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<p>カメラの位置は、注目点から「奥の向き」の反対へ 95 離れ、65 上がった所に置く。見下ろす角度は約 34 度になる。角度が浅いと遠くまで見えるが、足場の前後の間隔がつかみにくい。深いと間隔はつかみやすいが、先が見えない。</p>
+</section>
+<section id="id6">
+<h2><span class="section-number">11.5. </span>カメラを基準に移動する<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>カメラを回せるようになると、「上キーで -Z へ進む」という決まりでは困る。カメラが横を向いているとき、上キーを押すと画面の横へ進んでしまうからである。</p>
+<p>そこで、画面の右と奥の向きを使って、移動の向きを決める。</p>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-number">リスト 11.5 </span><span class="caption-text">カメラを基準に移動する（step3.py）</span><a class="headerlink" href="#id16" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">128</span>    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">129</span><span class="w">        </span><span class="sd">&quot;&quot;&quot;入力の向きへ水平に加速する。&quot;&quot;&quot;</span>
+<span class="linenos">130</span>        <span class="n">controls</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">controls</span>
+<span class="linenos">131</span>        <span class="n">rig</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">rig</span>
+<span class="linenos">132</span>        <span class="n">direction</span> <span class="o">=</span> <span class="p">(</span><span class="n">rig</span><span class="o">.</span><span class="n">right</span> <span class="o">*</span> <span class="n">controls</span><span class="o">.</span><span class="n">right</span> <span class="o">+</span> <span class="n">rig</span><span class="o">.</span><span class="n">forward</span> <span class="o">*</span> <span class="n">controls</span><span class="o">.</span><span class="n">forward</span><span class="p">)</span><span class="o">.</span><span class="n">normalize</span><span class="p">()</span>
+<span class="linenos">133</span>
+<span class="linenos">134</span>        <span class="n">vertical</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">velocity</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos">135</span>        <span class="n">horizontal</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">velocity</span> <span class="o">-</span> <span class="n">vertical</span>
+<span class="linenos">136</span>        <span class="n">accel</span> <span class="o">=</span> <span class="n">GROUND_ACCEL</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">on_floor</span> <span class="k">else</span> <span class="n">AIR_ACCEL</span>
+<span class="linenos">137</span>        <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">velocity</span> <span class="o">=</span> <span class="n">approach</span><span class="p">(</span><span class="n">horizontal</span><span class="p">,</span> <span class="n">direction</span> <span class="o">*</span> <span class="n">MOVE_SPEED</span><span class="p">,</span> <span class="n">accel</span><span class="p">)</span> <span class="o">+</span> <span class="n">vertical</span>
+<span class="linenos">138</span>
+<span class="linenos">139</span>        <span class="k">if</span> <span class="n">direction</span><span class="o">.</span><span class="n">length</span><span class="p">()</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">140</span>            <span class="bp">self</span><span class="o">.</span><span class="n">heading</span> <span class="o">=</span> <span class="n">turn_toward</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">heading</span><span class="p">,</span> <span class="n">heading_of</span><span class="p">(</span><span class="n">direction</span><span class="p">),</span> <span class="n">TURN_RATE</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>前章との違いは、<code class="docutils literal notranslate"><span class="pre">Vec3.RIGHT</span></code> と <code class="docutils literal notranslate"><span class="pre">Vec3.FORWARD</span></code> が、カメラの <code class="docutils literal notranslate"><span class="pre">right</span></code> と <code class="docutils literal notranslate"><span class="pre">forward</span></code> に置き換わった点だけである。どちらの向きも水平なので、カメラが見下ろしていても、移動が地面に潜ることはない。</p>
+</section>
+<section id="id7">
+<h2><span class="section-number">11.6. </span>壁に遮られたとき<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>カメラとプレイヤーの間に壁が入ると、プレイヤーが見えなくなる。注目点からカメラへ向けて光線を飛ばし、壁に当たったら、その手前までカメラを寄せる。</p>
+<figure class="align-default" id="id17">
+<a class="reference internal image-reference" href="_images/occlusion.png"><img alt="遮られたらカメラを寄せる" src="_images/occlusion.png" style="width: 520px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 11.2 </span><span class="caption-text">遮られたらカメラを寄せる</span><a class="headerlink" href="#id17" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>光線の判定には <code class="docutils literal notranslate"><span class="pre">raycast</span></code> を使う。始点、向き、最大の長さを渡すと、最初に当たったものの情報を返す。何にも当たらなければ <code class="docutils literal notranslate"><span class="pre">None</span></code> を返す。</p>
+<div class="literal-block-wrapper docutils container" id="id18">
+<div class="code-block-caption"><span class="caption-number">リスト 11.6 </span><span class="caption-text">遮られずに離れられる割合を求める（step3.py）</span><a class="headerlink" href="#id18" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">216</span>    <span class="k">def</span><span class="w"> </span><span class="nf">free_ratio</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">world</span><span class="p">:</span> <span class="s2">&quot;World&quot;</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="linenos">217</span><span class="w">        </span><span class="sd">&quot;&quot;&quot;target から offset の方向へ、遮られずに離れられる割合を返す。&quot;&quot;&quot;</span>
+<span class="linenos">218</span>        <span class="n">length</span> <span class="o">=</span> <span class="n">offset</span><span class="o">.</span><span class="n">length</span><span class="p">()</span>
+<span class="linenos">219</span>        <span class="n">hit</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">raycast</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">target</span><span class="p">,</span> <span class="n">offset</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">tags</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;ground&quot;</span><span class="p">})</span>
+<span class="linenos">220</span>        <span class="k">if</span> <span class="n">hit</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">221</span>            <span class="k">return</span> <span class="mf">1.0</span>
+<span class="linenos">222</span>        <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">hit</span><span class="o">.</span><span class="n">distance</span> <span class="o">-</span> <span class="mi">4</span><span class="p">,</span> <span class="n">CAMERA_MIN_DISTANCE</span><span class="p">)</span> <span class="o">/</span> <span class="n">length</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">tags={&quot;ground&quot;}</span></code> により、調べる相手を島と壁に限っている。これがないと、プレイヤー自身に当たってしまう。壁から 4 だけ離すのは、カメラが壁の面に触れて、内側が見えるのを防ぐためである。</p>
+<p>寄せるときはすぐに、離れるときはゆっくり動かす。遮られた瞬間は一刻も早く見えるようにしたいが、開けたときに急に離れる必要はない。両方をゆっくりにすると、しばらく壁しか見えなくなる。</p>
+</section>
+<section id="id8">
+<h2><span class="section-number">11.7. </span>世界に組み込む<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<div class="literal-block-wrapper docutils container" id="id19">
+<div class="code-block-caption"><span class="caption-number">リスト 11.7 </span><span class="caption-text">最後にカメラを更新する（step3.py）</span><a class="headerlink" href="#id19" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">255</span>    <span class="k">def</span><span class="w"> </span><span class="nf">step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">controls</span><span class="p">:</span> <span class="n">Controls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">256</span><span class="w">        </span><span class="sd">&quot;&quot;&quot;世界を 1 フレーム進める。&quot;&quot;&quot;</span>
+<span class="linenos">257</span>        <span class="bp">self</span><span class="o">.</span><span class="n">controls</span> <span class="o">=</span> <span class="n">controls</span>
+<span class="linenos">258</span>        <span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
+<span class="linenos">259</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">player</span><span class="o">.</span><span class="n">transform</span><span class="o">.</span><span class="n">pos</span><span class="o">.</span><span class="n">y</span> <span class="o">&lt;</span> <span class="n">FALL_LIMIT</span><span class="p">:</span>
+<span class="linenos">260</span>            <span class="bp">self</span><span class="o">.</span><span class="n">player</span><span class="o">.</span><span class="n">respawn</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">)</span>
+<span class="linenos">261</span>        <span class="bp">self</span><span class="o">.</span><span class="n">rig</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>カメラは、プレイヤーが動き終わった後に更新する。先に更新すると、1 フレーム前の位置を追うことになり、画面が細かく震えて見えることがある。</p>
+<p>ダウンロード: <a class="reference download internal" download="" href="_downloads/400a32bafb0a4f48d2a5e04f348bc692/step3.py"><code class="xref download docutils literal notranslate"><span class="pre">step3.py</span></code></a></p>
+</section>
+<section id="id9">
+<h2><span class="section-number">11.8. </span>試してみよう<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CAMERA_FOLLOW</span></code> を 0.03 と 1.0 に変え、追い方の違いを比べる。</p></li>
+<li><p>W キーと S キーで、カメラの高さを 30 から 120 の範囲で変えられるようにする。</p></li>
+</ol>
+</section>
+<section id="id10">
+<h2><span class="section-number">11.9. </span>まとめ<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>差の一定の割合ずつ近づけると、カメラがなめらかに追う。</p></li>
+<li><p>移動の向きは、カメラの右と奥を基準に決める。</p></li>
+<li><p>光線の判定で遮るものを見つけ、その手前へカメラを寄せる。</p></li>
+<li><p>カメラは、ほかのすべてが動いた後に更新する。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch10_collision.html" class="btn btn-neutral float-left" title="10. 地形と当たり判定" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch12_gimmick.html" class="btn btn-neutral float-right" title="12. アイテムと仕掛け" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

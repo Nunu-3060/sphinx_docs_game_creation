@@ -1,0 +1,433 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. Cube の基本 &mdash; Pyxel による 3D ゲーム作成入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f4ea6a43" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="7. ベクトルと動き" href="ch07_vector.html" />
+    <link rel="prev" title="5. 面を描く" href="ch05_faces.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Pyxel による 3D ゲーム作成入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_setup.html">1. Pyxel と環境構築</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_planning.html">2. ゲームの企画</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_basics.html">3. Pyxel の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_projection.html">4. 3D を画面に映す</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_faces.html">5. 面を描く</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">6. Cube の基本</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id1">6.1. 作るもの</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id2">6.2. 自作した処理との対応</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">6.3. ノード</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">6.4. ノードの木</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">6.5. カメラ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">6.6. 図形の描画</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">6.7. 陰影と 16 色</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">6.8. 試してみよう</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">6.9. まとめ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_vector.html">7. ベクトルと動き</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_matrix.html">8. 行列と回転</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_player.html">9. プレイヤーを動かす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_collision.html">10. 地形と当たり判定</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_camera.html">11. カメラを作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_gimmick.html">12. アイテムと仕掛け</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_enemy.html">13. 敵を作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_scene.html">14. ゲームの流れを作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_stage.html">15. ステージを設計する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_visual.html">16. 見た目を整える</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch17_sound.html">17. 音と演出</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch18_test.html">18. テストと調整</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch19_publish.html">19. 公開する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch20_model.html">20. 3D モデルを使う</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch21_physics.html">21. 物理演算を使う</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_next.html">22. 次のステップ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_api.html">Cube の API 早見表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_math.html">数式のまとめ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_trouble.html">困ったときは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_answers.html">「試してみよう」の解答例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_samples.html">サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Pyxel による 3D ゲーム作成入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">6. </span>Cube の基本</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="cube">
+<h1><span class="section-number">6. </span>Cube の基本<a class="headerlink" href="#cube" title="Link to this heading"></a></h1>
+<section id="id1">
+<h2><span class="section-number">6.1. </span>作るもの<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>ここからは Cube を使う。箱と球を組み合わせて、家と木のある小さな風景を作る。</p>
+<figure class="align-default" id="id10">
+<a class="pixel reference internal image-reference" href="_images/scenery.png"><img alt="箱と球で作った風景" class="pixel" src="_images/scenery.png" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 6.1 </span><span class="caption-text">箱と球で作った風景</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="go">&gt; pyxel run ch06_cube/scenery.py</span>
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h2><span class="section-number">6.2. </span>自作した処理との対応<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>前の 2 章で自作した処理は、すべて Cube に用意されている。</p>
+<table class="docutils align-default" id="id11">
+<caption><span class="caption-number">表 6.1 </span><span class="caption-text">自作した処理と Cube の機能</span><a class="headerlink" href="#id11" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 45.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>自作した処理</p></th>
+<th class="head"><p>Cube の機能</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>頂点の回転と移動</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Node.transform</span></code> に設定する <code class="docutils literal notranslate"><span class="pre">Mat4</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>カメラの位置、視野角、透視投影</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Camera</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>三角形への分割、裏面の除去</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">box</span></code> や <code class="docutils literal notranslate"><span class="pre">sphere</span></code> などの描画命令</p></td>
+</tr>
+<tr class="row-odd"><td><p>重なりの処理</p></td>
+<td><p>深度バッファ（自動で働く）</p></td>
+</tr>
+<tr class="row-even"><td><p>陰影</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Shading</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>これからは描画の計算を Cube に任せ、ゲーム作りに集中する。それでも、中で何が起きているかを知っていれば、表示がおかしいときに原因を推測できる。</p>
+</section>
+<section id="id3">
+<h2><span class="section-number">6.3. </span>ノード<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>Cube では、3D 空間に置くものをすべてノード（<code class="docutils literal notranslate"><span class="pre">Node</span></code>）で表す。<code class="docutils literal notranslate"><span class="pre">Node</span></code> を継承したクラスを作り、次の 2 つを上書きする。</p>
+<table class="docutils align-default" id="id12">
+<caption><span class="caption-number">表 6.2 </span><span class="caption-text">ノードの主なメソッド</span><a class="headerlink" href="#id12" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>メソッド</p></th>
+<th class="head"><p>役割</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">on_update</span></code></p></td>
+<td><p>1 フレーム分の動きを計算する</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">on_draw</span></code></p></td>
+<td><p>図形を描く</p></td>
+</tr>
+</tbody>
+</table>
+<div class="literal-block-wrapper docutils container" id="id13">
+<div class="code-block-caption"><span class="caption-number">リスト 6.1 </span><span class="caption-text">幹と葉からなる木（scenery.py）</span><a class="headerlink" href="#id13" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">20</span><span class="k">class</span><span class="w"> </span><span class="nc">Tree</span><span class="p">(</span><span class="n">Node</span><span class="p">):</span>
+<span class="linenos">21</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;幹を箱、葉を球で表した木。&quot;&quot;&quot;</span>
+<span class="linenos">22</span>
+<span class="linenos">23</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">24</span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+<span class="linenos">25</span>        <span class="bp">self</span><span class="o">.</span><span class="n">transform</span> <span class="o">=</span> <span class="n">Mat4</span><span class="o">.</span><span class="n">from_translation</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span>
+<span class="linenos">26</span>
+<span class="linenos">27</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">28</span>        <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="n">Mat4</span><span class="o">.</span><span class="n">from_translation</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="mi">4</span><span class="p">)</span>
+<span class="linenos">29</span>        <span class="bp">self</span><span class="o">.</span><span class="n">sphere</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">11</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">transform</span></code> は、ノードの位置と向きを表す。<code class="docutils literal notranslate"><span class="pre">on_draw</span></code> の中の座標はノードを基準とするので、木のクラスは「根元を原点とした形」だけを考えればよい。どこに植えるかは <code class="docutils literal notranslate"><span class="pre">transform</span></code> が決める。</p>
+</section>
+<section id="id4">
+<h2><span class="section-number">6.4. </span>ノードの木<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>ノードは親子関係で結び付ける。根になるノードに、<code class="docutils literal notranslate"><span class="pre">add_child</span></code> で子を加える。</p>
+<figure class="align-center" id="id14">
+<div class="graphviz"><img src="_images/graphviz-14fdae76a864d4f3ae786ad2710a6ef505a2620e.png" alt="digraph {
+    node [shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#eef4fb&quot;];
+    s [label=&quot;Scenery（根）\nカメラと陰影を持つ&quot;];
+    h [label=&quot;House&quot;];
+    t1 [label=&quot;Tree&quot;];
+    t2 [label=&quot;Tree&quot;];
+    t3 [label=&quot;Tree&quot;];
+    t4 [label=&quot;Tree&quot;];
+    s -&gt; h; s -&gt; t1; s -&gt; t2; s -&gt; t3; s -&gt; t4;
+}" class="graphviz" /></div>
+<figcaption>
+<p><span class="caption-number">図 6.2 </span><span class="caption-text">風景のノードの木</span><a class="headerlink" href="#id14" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-number">リスト 6.2 </span><span class="caption-text">根になるノード（scenery.py）</span><a class="headerlink" href="#id15" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">32</span><span class="k">class</span><span class="w"> </span><span class="nc">Scenery</span><span class="p">(</span><span class="n">Node</span><span class="p">):</span>
+<span class="linenos">33</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;風景全体。木の根として、カメラと陰影を持つ。&quot;&quot;&quot;</span>
+<span class="linenos">34</span>
+<span class="linenos">35</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">36</span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+<span class="linenos">37</span>        <span class="bp">self</span><span class="o">.</span><span class="n">view</span> <span class="o">=</span> <span class="n">Camera</span><span class="p">()</span>
+<span class="linenos">38</span>        <span class="bp">self</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">clear_color</span> <span class="o">=</span> <span class="mi">6</span>
+<span class="linenos">39</span>        <span class="bp">self</span><span class="o">.</span><span class="n">camera</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">view</span>
+<span class="linenos">40</span>        <span class="bp">self</span><span class="o">.</span><span class="n">light</span> <span class="o">=</span> <span class="n">Shading</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">pyxel</span><span class="o">.</span><span class="n">colors</span><span class="p">))</span>
+<span class="linenos">41</span>        <span class="bp">self</span><span class="o">.</span><span class="n">light</span><span class="o">.</span><span class="n">direction</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.7</span><span class="p">)</span>
+<span class="linenos">42</span>        <span class="bp">self</span><span class="o">.</span><span class="n">shading</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">light</span>
+<span class="linenos">43</span>        <span class="bp">self</span><span class="o">.</span><span class="n">angle</span> <span class="o">=</span> <span class="mf">30.0</span>
+<span class="linenos">44</span>
+<span class="linenos">45</span>        <span class="bp">self</span><span class="o">.</span><span class="n">add_child</span><span class="p">(</span><span class="n">House</span><span class="p">())</span>
+<span class="linenos">46</span>        <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">z</span> <span class="ow">in</span> <span class="p">((</span><span class="o">-</span><span class="mi">40</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span><span class="p">),</span> <span class="p">(</span><span class="mi">35</span><span class="p">,</span> <span class="o">-</span><span class="mi">30</span><span class="p">),</span> <span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">25</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">30</span><span class="p">,</span> <span class="mi">35</span><span class="p">)):</span>
+<span class="linenos">47</span>            <span class="bp">self</span><span class="o">.</span><span class="n">add_child</span><span class="p">(</span><span class="n">Tree</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">z</span><span class="p">)))</span>
+<span class="linenos">48</span>
+<span class="linenos">49</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_update</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">50</span>        <span class="bp">self</span><span class="o">.</span><span class="n">angle</span> <span class="o">+=</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">btn</span><span class="p">(</span><span class="n">pyxel</span><span class="o">.</span><span class="n">KEY_RIGHT</span><span class="p">)</span> <span class="o">-</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">btn</span><span class="p">(</span><span class="n">pyxel</span><span class="o">.</span><span class="n">KEY_LEFT</span><span class="p">)</span>
+<span class="linenos">51</span>        <span class="bp">self</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">fov</span> <span class="o">+=</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">btn</span><span class="p">(</span><span class="n">pyxel</span><span class="o">.</span><span class="n">KEY_UP</span><span class="p">)</span> <span class="o">-</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">btn</span><span class="p">(</span><span class="n">pyxel</span><span class="o">.</span><span class="n">KEY_DOWN</span><span class="p">)</span>
+<span class="linenos">52</span>        <span class="bp">self</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">fov</span> <span class="o">=</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">clamp</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">fov</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
+<span class="linenos">53</span>        <span class="k">if</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">btnp</span><span class="p">(</span><span class="n">pyxel</span><span class="o">.</span><span class="n">KEY_S</span><span class="p">):</span>
+<span class="linenos">54</span>            <span class="bp">self</span><span class="o">.</span><span class="n">shading</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">shading</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">light</span>
+<span class="linenos">55</span>        <span class="k">if</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">btnp</span><span class="p">(</span><span class="n">pyxel</span><span class="o">.</span><span class="n">KEY_O</span><span class="p">):</span>
+<span class="linenos">56</span>            <span class="bp">self</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">ortho_size</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">ortho_size</span> <span class="k">else</span> <span class="mi">130</span>
+<span class="linenos">57</span>
+<span class="linenos">58</span>        <span class="n">eye</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="n">pyxel</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span> <span class="o">*</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">angle</span><span class="p">)</span> <span class="o">*</span> <span class="mi">120</span><span class="p">)</span>
+<span class="linenos">59</span>        <span class="bp">self</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">transform</span> <span class="o">=</span> <span class="n">Mat4</span><span class="o">.</span><span class="n">look_at</span><span class="p">(</span><span class="n">eye</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="linenos">60</span>
+<span class="linenos">61</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">62</span>        <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="n">Mat4</span><span class="o">.</span><span class="n">from_translation</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">120</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>根の <code class="docutils literal notranslate"><span class="pre">update</span></code> を呼ぶと、木全体の <code class="docutils literal notranslate"><span class="pre">on_update</span></code> が、親から子へ、加えた順に呼ばれる。描画も同様に、根の <code class="docutils literal notranslate"><span class="pre">draw</span></code> を 1 回呼べばよい。</p>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-number">リスト 6.3 </span><span class="caption-text">ノードの木を動かす（scenery.py）</span><a class="headerlink" href="#id16" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">65</span><span class="k">class</span><span class="w"> </span><span class="nc">App</span><span class="p">:</span>
+<span class="linenos">66</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">67</span>        <span class="n">pyxel</span><span class="o">.</span><span class="n">init</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">&quot;Scenery&quot;</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+<span class="linenos">68</span>        <span class="bp">self</span><span class="o">.</span><span class="n">scenery</span> <span class="o">=</span> <span class="n">Scenery</span><span class="p">()</span>
+<span class="linenos">69</span>        <span class="n">pyxel</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">update</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">draw</span><span class="p">)</span>
+<span class="linenos">70</span>
+<span class="linenos">71</span>    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">72</span>        <span class="bp">self</span><span class="o">.</span><span class="n">scenery</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
+<span class="linenos">73</span>
+<span class="linenos">74</span>    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">75</span>        <span class="bp">self</span><span class="o">.</span><span class="n">scenery</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+<span class="linenos">76</span>        <span class="n">pyxel</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="sa">f</span><span class="s2">&quot;FOV </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">scenery</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">fov</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">draw</span></code> の 4 つの引数は、画面のどこに描くかを表す。3D を描いた後に <code class="docutils literal notranslate"><span class="pre">pyxel.text</span></code> などの 2D の命令を使うと、3D の手前に表示される。</p>
+</section>
+<section id="id5">
+<h2><span class="section-number">6.5. </span>カメラ<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Camera</span></code> を作り、根の <code class="docutils literal notranslate"><span class="pre">camera</span></code> に設定する。位置と向きは <code class="docutils literal notranslate"><span class="pre">Mat4.look_at(カメラの位置,</span> <span class="pre">見る点)</span></code> で決めるのが分かりやすい。</p>
+<table class="docutils align-default" id="id17">
+<caption><span class="caption-number">表 6.3 </span><span class="caption-text">カメラの主な設定</span><a class="headerlink" href="#id17" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 75.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>属性</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">transform</span></code></p></td>
+<td><p>位置と向き</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fov</span></code></p></td>
+<td><p>縦の視野角（度）。標準は 60</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">near</span></code>、<code class="docutils literal notranslate"><span class="pre">far</span></code></p></td>
+<td><p>映す範囲の、手前と奥の限界</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ortho_size</span></code></p></td>
+<td><p>数値を入れると平行投影になり、その高さの範囲を映す</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clear_color</span></code></p></td>
+<td><p>背景の色。<code class="docutils literal notranslate"><span class="pre">None</span></code> なら塗りつぶさず、2D の背景に重ねる</p></td>
+</tr>
+</tbody>
+</table>
+<p>平行投影では、遠くのものも小さくならない。距離感がなくなる代わりに、位置関係をつかみやすく、パズルや戦略ゲームに向いている。</p>
+<table class="docutils align-default" id="id18">
+<caption><span class="caption-number">表 6.4 </span><span class="caption-text">透視投影と平行投影</span><a class="headerlink" href="#id18" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 50.0%" />
+<col style="width: 50.0%" />
+</colgroup>
+<tbody>
+<tr class="row-odd"><td><a class="pixel reference internal image-reference" href="_images/scenery.png"><img alt="透視投影の風景" class="pixel" src="_images/scenery.png" style="width: 320px;" />
+</a>
+</td>
+<td><a class="pixel reference internal image-reference" href="_images/scenery_ortho.png"><img alt="平行投影の風景" class="pixel" src="_images/scenery_ortho.png" style="width: 320px;" />
+</a>
+</td>
+</tr>
+<tr class="row-even"><td><p>透視投影</p></td>
+<td><p>平行投影</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id6">
+<h2><span class="section-number">6.6. </span>図形の描画<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">on_draw</span></code> の中で使える主な命令を示す。</p>
+<table class="docutils align-default" id="id19">
+<caption><span class="caption-number">表 6.5 </span><span class="caption-text">主な描画命令</span><a class="headerlink" href="#id19" title="Link to this table"></a></caption>
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>命令</p></th>
+<th class="head"><p>描くもの</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">self.box(行列,</span> <span class="pre">大きさ,</span> <span class="pre">色)</span></code></p></td>
+<td><p>箱</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">self.sphere(中心,</span> <span class="pre">半径,</span> <span class="pre">色)</span></code></p></td>
+<td><p>球</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">self.line(始点,</span> <span class="pre">終点,</span> <span class="pre">色)</span></code></p></td>
+<td><p>線</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">self.rect(行列,</span> <span class="pre">幅,</span> <span class="pre">高さ,</span> <span class="pre">色)</span></code></p></td>
+<td><p>長方形。XY 平面に置かれる</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">self.elli(行列,</span> <span class="pre">幅,</span> <span class="pre">高さ,</span> <span class="pre">色)</span></code></p></td>
+<td><p>楕円。XY 平面に置かれる</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">self.text(位置,</span> <span class="pre">文字列,</span> <span class="pre">色)</span></code></p></td>
+<td><p>常に正面を向く文字</p></td>
+</tr>
+</tbody>
+</table>
+<p>箱は向きを持つので <code class="docutils literal notranslate"><span class="pre">Mat4</span></code> で、球は向きを持たないので <code class="docutils literal notranslate"><span class="pre">Vec3</span></code> で位置を指定する。<code class="docutils literal notranslate"><span class="pre">Mat4.from_translation(Vec3(0,</span> <span class="pre">6,</span> <span class="pre">0))</span></code> は「上へ 6 ずらす」、<code class="docutils literal notranslate"><span class="pre">Mat4.IDENTITY</span></code> は「ずらさない」という意味である。長方形と楕円を地面に寝かせるには、X 軸まわりに -90 度回す。</p>
+</section>
+<section id="id7">
+<h2><span class="section-number">6.7. </span>陰影と 16 色<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">Shading</span></code> は、色ごとに 8 段階の明るさを用意した表である。中間の明るさは、2 色を市松模様に並べるディザリングで表す。画面に見える細かい網目はこれによるもので、少ない色数で立体感を出すレトロゲームらしい表現になる。</p>
+<figure class="align-default" id="id20">
+<a class="pixel reference internal image-reference" href="_images/scenery_flat.png"><img alt="陰影をなくした場合。面の向きが分かりにくい" class="pixel" src="_images/scenery_flat.png" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 6.3 </span><span class="caption-text">陰影をなくした場合。面の向きが分かりにくい</span><a class="headerlink" href="#id20" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">direction</span></code> は光の<strong>進む</strong>向きである。<a class="reference internal" href="ch05_faces.html"><span class="doc">第 5 章</span></a> の自作版では光の<strong>来る</strong>向きを使ったので、符号が逆になる。真上からの光なら <code class="docutils literal notranslate"><span class="pre">Vec3(0,</span> <span class="pre">-1,</span> <span class="pre">0)</span></code> となる。斜めから当てると、上面と 2 つの側面の明るさがすべて異なり、箱の形がはっきりする。</p>
+<p>ダウンロード: <a class="reference download internal" download="" href="_downloads/785f4de89d0178a930f53769d86257a1/scenery.py"><code class="xref download docutils literal notranslate"><span class="pre">scenery.py</span></code></a></p>
+</section>
+<section id="id8">
+<h2><span class="section-number">6.8. </span>試してみよう<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">House</span></code> に煙突と窓を加える。</p></li>
+<li><p>雲を表すノードを作り、家の上空をゆっくり横切らせる。</p></li>
+</ol>
+</section>
+<section id="id9">
+<h2><span class="section-number">6.9. </span>まとめ<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Cube では、3D 空間のものを <code class="docutils literal notranslate"><span class="pre">Node</span></code> で表し、親子関係でまとめる。</p></li>
+<li><p>動きは <code class="docutils literal notranslate"><span class="pre">on_update</span></code>、描画は <code class="docutils literal notranslate"><span class="pre">on_draw</span></code> に書き、根の <code class="docutils literal notranslate"><span class="pre">update</span></code> と <code class="docutils literal notranslate"><span class="pre">draw</span></code> を呼ぶ。</p></li>
+<li><p>カメラと陰影は根のノードに設定すると、全体に働く。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch05_faces.html" class="btn btn-neutral float-left" title="5. 面を描く" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch07_vector.html" class="btn btn-neutral float-right" title="7. ベクトルと動き" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

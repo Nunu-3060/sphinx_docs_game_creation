@@ -1,0 +1,451 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>12. アイテムと仕掛け &mdash; Pyxel による 3D ゲーム作成入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f4ea6a43" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="13. 敵を作る" href="ch13_enemy.html" />
+    <link rel="prev" title="11. カメラを作る" href="ch11_camera.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Pyxel による 3D ゲーム作成入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="ch01_setup.html">1. Pyxel と環境構築</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_planning.html">2. ゲームの企画</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_basics.html">3. Pyxel の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_projection.html">4. 3D を画面に映す</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_faces.html">5. 面を描く</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_cube.html">6. Cube の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_vector.html">7. ベクトルと動き</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_matrix.html">8. 行列と回転</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_player.html">9. プレイヤーを動かす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_collision.html">10. 地形と当たり判定</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_camera.html">11. カメラを作る</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">12. アイテムと仕掛け</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">12.1. 作るもの</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">12.2. 種類ごとの処理をどこに書くか</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">12.3. クリスタル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">12.4. 動く床</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id6">12.5. 崩れる床</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id7">12.6. ジャンプ台</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id8">12.7. 復帰地点</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id9">12.8. ゴール</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id10">12.9. 試してみよう</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id11">12.10. まとめ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_enemy.html">13. 敵を作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_scene.html">14. ゲームの流れを作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_stage.html">15. ステージを設計する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_visual.html">16. 見た目を整える</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch17_sound.html">17. 音と演出</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch18_test.html">18. テストと調整</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch19_publish.html">19. 公開する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch20_model.html">20. 3D モデルを使う</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch21_physics.html">21. 物理演算を使う</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_next.html">22. 次のステップ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="appendix_api.html">Cube の API 早見表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_math.html">数式のまとめ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_trouble.html">困ったときは</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_answers.html">「試してみよう」の解答例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_samples.html">サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Pyxel による 3D ゲーム作成入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active"><span class="section-number">12. </span>アイテムと仕掛け</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">12. </span>アイテムと仕掛け<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2><span class="section-number">12.1. </span>作るもの<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>クリスタル、動く床、崩れる床、ジャンプ台、復帰地点の旗、ゴールを加える。ここで初めて、目的のある遊びになる。</p>
+<figure class="align-default" id="id12">
+<a class="pixel reference internal image-reference" href="_images/step4.png"><img alt="動く床とクリスタル" class="pixel" src="_images/step4.png" style="width: 400px;" />
+</a>
+<figcaption>
+<p><span class="caption-number">図 12.1 </span><span class="caption-text">動く床とクリスタル</span><a class="headerlink" href="#id12" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="go">&gt; pyxel run ch12_step4/step4.py</span>
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h2><span class="section-number">12.2. </span>種類ごとの処理をどこに書くか<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>ものの種類が増えると、プレイヤーの <code class="docutils literal notranslate"><span class="pre">on_collide</span></code> に「クリスタルなら」「旗なら」という条件分岐が並びやすい。すると、種類を 1 つ加えるたびに、プレイヤーを書き換えることになる。</p>
+<p>そこで、触れたときの処理は、触れられた側に書く。</p>
+<figure class="align-center" id="id13">
+<div class="graphviz"><img src="_images/graphviz-757c99a2a989e07b70c988c9d25b12000061f13f.png" alt="digraph {
+    rankdir=BT;
+    node [shape=box, style=&quot;filled&quot;, fillcolor=&quot;#eef4fb&quot;];
+    edge [arrowhead=empty];
+    &quot;Node&quot; [fillcolor=&quot;#eeeeee&quot;];
+    Block -&gt; &quot;Node&quot;; Touchable -&gt; &quot;Node&quot;;
+    MovingBlock -&gt; Block; CrumbleBlock -&gt; Block; JumpPad -&gt; Block;
+    Crystal -&gt; Touchable; Checkpoint -&gt; Touchable; Goal -&gt; Touchable;
+}" class="graphviz" /></div>
+<figcaption>
+<p><span class="caption-number">図 12.2 </span><span class="caption-text">触れるものと床のクラス</span><a class="headerlink" href="#id13" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Touchable</span></code> は、通り抜けられるものである。触れている間 <code class="docutils literal notranslate"><span class="pre">touch</span></code> が呼ばれる。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Block</span></code> は、乗れるものである。乗っている間 <code class="docutils literal notranslate"><span class="pre">on_step</span></code> が呼ばれる。</p></li>
+</ul>
+<div class="literal-block-wrapper docutils container" id="id14">
+<div class="code-block-caption"><span class="caption-number">リスト 12.1 </span><span class="caption-text">触れられるものの基底クラス（step4.py）</span><a class="headerlink" href="#id14" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">166</span><span class="k">class</span><span class="w"> </span><span class="nc">Touchable</span><span class="p">(</span><span class="n">Node</span><span class="p">):</span>
+<span class="linenos">167</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;プレイヤーが触れると touch が呼ばれるもの。&quot;&quot;&quot;</span>
+<span class="linenos">168</span>
+<span class="linenos">169</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">collider</span><span class="p">:</span> <span class="n">Collider</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">170</span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+<span class="linenos">171</span>        <span class="bp">self</span><span class="o">.</span><span class="n">transform</span> <span class="o">=</span> <span class="n">Mat4</span><span class="o">.</span><span class="n">from_translation</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span>
+<span class="linenos">172</span>        <span class="bp">self</span><span class="o">.</span><span class="n">collider</span> <span class="o">=</span> <span class="n">collider</span>
+<span class="linenos">173</span>
+<span class="linenos">174</span>    <span class="k">def</span><span class="w"> </span><span class="nf">touch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">player</span><span class="p">:</span> <span class="s2">&quot;Player&quot;</span><span class="p">,</span> <span class="n">contact</span><span class="p">:</span> <span class="n">Contact</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">175</span><span class="w">        </span><span class="sd">&quot;&quot;&quot;触れている間、毎フレーム呼ばれる。&quot;&quot;&quot;</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id15">
+<div class="code-block-caption"><span class="caption-number">リスト 12.2 </span><span class="caption-text">相手に応じて処理を任せる（step4.py）</span><a class="headerlink" href="#id15" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">294</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_collide</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Node</span><span class="p">,</span> <span class="n">contact</span><span class="p">:</span> <span class="n">Contact</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">295</span>        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Touchable</span><span class="p">):</span>
+<span class="linenos">296</span>            <span class="k">if</span> <span class="n">other</span><span class="o">.</span><span class="n">active</span><span class="p">:</span>
+<span class="linenos">297</span>                <span class="n">other</span><span class="o">.</span><span class="n">touch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">contact</span><span class="p">)</span>
+<span class="linenos">298</span>            <span class="k">return</span>
+<span class="linenos">299</span>        <span class="n">normal</span> <span class="o">=</span> <span class="n">contact</span><span class="o">.</span><span class="n">normal</span>
+<span class="linenos">300</span>        <span class="c1"># 別の面への押し戻しで、すでに動いた分を差し引く</span>
+<span class="linenos">301</span>        <span class="n">depth</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">contact</span><span class="o">.</span><span class="n">depth</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">pushed</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">normal</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
+<span class="linenos">302</span>        <span class="n">velocity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">velocity</span>
+<span class="linenos">303</span>        <span class="k">if</span> <span class="n">normal</span><span class="o">.</span><span class="n">y</span> <span class="o">&gt;</span> <span class="n">GROUND_NORMAL_Y</span> <span class="ow">and</span> <span class="n">velocity</span><span class="o">.</span><span class="n">y</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Block</span><span class="p">):</span>
+<span class="linenos">304</span>            <span class="c1"># 床: 真上へ押し戻し、縦の速度を 0 にする</span>
+<span class="linenos">305</span>            <span class="bp">self</span><span class="o">.</span><span class="n">push</span><span class="p">(</span><span class="n">Vec3</span><span class="o">.</span><span class="n">UP</span> <span class="o">*</span> <span class="p">(</span><span class="n">depth</span> <span class="o">/</span> <span class="n">normal</span><span class="o">.</span><span class="n">y</span><span class="p">))</span>
+<span class="linenos">306</span>            <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">velocity</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="n">velocity</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">velocity</span><span class="o">.</span><span class="n">z</span><span class="p">)</span>
+<span class="linenos">307</span>            <span class="bp">self</span><span class="o">.</span><span class="n">on_floor</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="linenos">308</span>            <span class="bp">self</span><span class="o">.</span><span class="n">ride</span> <span class="o">=</span> <span class="n">other</span>
+<span class="linenos">309</span>            <span class="n">other</span><span class="o">.</span><span class="n">on_step</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+<span class="linenos">310</span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos">311</span>            <span class="c1"># 壁や天井: 面に垂直な向きへ押し戻し、面へ向かう速度だけを消す</span>
+<span class="linenos">312</span>            <span class="bp">self</span><span class="o">.</span><span class="n">push</span><span class="p">(</span><span class="n">normal</span> <span class="o">*</span> <span class="n">depth</span><span class="p">)</span>
+<span class="linenos">313</span>            <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">velocity</span> <span class="o">=</span> <span class="n">velocity</span> <span class="o">-</span> <span class="n">normal</span> <span class="o">*</span> <span class="nb">min</span><span class="p">(</span><span class="n">velocity</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="n">normal</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>プレイヤーが知っているのは <code class="docutils literal notranslate"><span class="pre">Touchable</span></code> と <code class="docutils literal notranslate"><span class="pre">Block</span></code> の 2 つだけである。次の章で敵を加えるときも、このメソッドは変わらない。</p>
+</section>
+<section id="id4">
+<h2><span class="section-number">12.3. </span>クリスタル<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<div class="literal-block-wrapper docutils container" id="id16">
+<div class="code-block-caption"><span class="caption-number">リスト 12.3 </span><span class="caption-text">集めるアイテム（step4.py）</span><a class="headerlink" href="#id16" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">178</span><span class="k">class</span><span class="w"> </span><span class="nc">Crystal</span><span class="p">(</span><span class="n">Touchable</span><span class="p">):</span>
+<span class="linenos">179</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;集めるアイテム。&quot;&quot;&quot;</span>
+<span class="linenos">180</span>
+<span class="linenos">181</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">182</span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">Collider</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">mass</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">trigger</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="linenos">183</span>
+<span class="linenos">184</span>    <span class="k">def</span><span class="w"> </span><span class="nf">touch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">player</span><span class="p">:</span> <span class="s2">&quot;Player&quot;</span><span class="p">,</span> <span class="n">contact</span><span class="p">:</span> <span class="n">Contact</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">185</span>        <span class="bp">self</span><span class="o">.</span><span class="n">active</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="linenos">186</span>        <span class="bp">self</span><span class="o">.</span><span class="n">visible</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="linenos">187</span>        <span class="n">player</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">add_crystal</span><span class="p">()</span>
+<span class="linenos">188</span>
+<span class="linenos">189</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">190</span>        <span class="n">tilt</span> <span class="o">=</span> <span class="n">Mat4</span><span class="o">.</span><span class="n">from_euler</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">45</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">45</span><span class="p">))</span>
+<span class="linenos">191</span>        <span class="n">spin</span> <span class="o">=</span> <span class="n">Mat4</span><span class="o">.</span><span class="n">from_euler</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">frame_count</span> <span class="o">*</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="linenos">192</span>        <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="n">spin</span> <span class="o">*</span> <span class="n">tilt</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">trigger=True</span></code> は「触れたことだけを知らせ、押し戻しの対象にしない」ことを表す。取得したら、<code class="docutils literal notranslate"><span class="pre">active</span></code> を <code class="docutils literal notranslate"><span class="pre">False</span></code> にして更新と衝突を止め、<code class="docutils literal notranslate"><span class="pre">visible</span></code> を <code class="docutils literal notranslate"><span class="pre">False</span></code> にして隠す。</p>
+<p>衝突形状の半径 6 は、見た目より大きめである。取ったと思ったのに取れないと、プレイヤーは不公平に感じる。<strong>よいものの判定は大きく、危ないものの判定は小さく</strong>するのが定石である。</p>
+</section>
+<section id="id5">
+<h2><span class="section-number">12.4. </span>動く床<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<div class="literal-block-wrapper docutils container" id="id17">
+<div class="code-block-caption"><span class="caption-number">リスト 12.4 </span><span class="caption-text">2 点の間を往復する床（step4.py）</span><a class="headerlink" href="#id17" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">110</span><span class="k">class</span><span class="w"> </span><span class="nc">MovingBlock</span><span class="p">(</span><span class="n">Block</span><span class="p">):</span>
+<span class="linenos">111</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;2 点の間を往復する床。&quot;&quot;&quot;</span>
+<span class="linenos">112</span>
+<span class="linenos">113</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">top</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">to</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">114</span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">top</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
+<span class="linenos">115</span>        <span class="bp">self</span><span class="o">.</span><span class="n">start</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">transform</span><span class="o">.</span><span class="n">pos</span>
+<span class="linenos">116</span>        <span class="bp">self</span><span class="o">.</span><span class="n">end</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">start</span> <span class="o">+</span> <span class="p">(</span><span class="n">to</span> <span class="o">-</span> <span class="n">top</span><span class="p">)</span>
+<span class="linenos">117</span>        <span class="bp">self</span><span class="o">.</span><span class="n">frame</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">118</span>
+<span class="linenos">119</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_update</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">120</span>        <span class="bp">self</span><span class="o">.</span><span class="n">frame</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">121</span>        <span class="n">t</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">frame</span> <span class="o">*</span> <span class="mf">1.2</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span>
+<span class="linenos">122</span>        <span class="n">pos</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="o">.</span><span class="n">lerp</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span>
+<span class="linenos">123</span>        <span class="bp">self</span><span class="o">.</span><span class="n">delta</span> <span class="o">=</span> <span class="n">pos</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">transform</span><span class="o">.</span><span class="n">pos</span>
+<span class="linenos">124</span>        <span class="bp">self</span><span class="o">.</span><span class="n">transform</span> <span class="o">=</span> <span class="n">Mat4</span><span class="o">.</span><span class="n">from_translation</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p>余弦を使って、0 から 1 の間をなめらかに往復する値 <code class="docutils literal notranslate"><span class="pre">t</span></code> を作り、両端の間を <code class="docutils literal notranslate"><span class="pre">lerp</span></code> で補間する。端に近づくと自然に減速するので、乗り移りやすい。1 往復は <span class="math notranslate nohighlight">\(360 / 1.2 = 300\)</span> フレーム、つまり 5 秒である。</p>
+<p>床を動かすだけでは、プレイヤーは運ばれない。床だけが足元から滑って抜けてしまう。そこで、床は 1 フレームに動いた量を <code class="docutils literal notranslate"><span class="pre">delta</span></code> に残し、プレイヤーは乗っている床の <code class="docutils literal notranslate"><span class="pre">delta</span></code> だけ自分も動く。</p>
+<div class="literal-block-wrapper docutils container" id="id18">
+<div class="code-block-caption"><span class="caption-number">リスト 12.5 </span><span class="caption-text">床と一緒に動く（step4.py）</span><a class="headerlink" href="#id18" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">253</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_update</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">254</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ride</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">255</span>            <span class="c1"># 乗っている床が動いた分だけ一緒に動く</span>
+<span class="linenos">256</span>            <span class="bp">self</span><span class="o">.</span><span class="n">transform</span> <span class="o">=</span> <span class="n">Mat4</span><span class="o">.</span><span class="n">from_translation</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">transform</span><span class="o">.</span><span class="n">pos</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">ride</span><span class="o">.</span><span class="n">delta</span><span class="p">)</span>
+<span class="linenos">257</span>        <span class="bp">self</span><span class="o">.</span><span class="n">run</span><span class="p">()</span>
+<span class="linenos">258</span>        <span class="bp">self</span><span class="o">.</span><span class="n">jump_and_fall</span><span class="p">()</span>
+<span class="linenos">259</span>
+<span class="linenos">260</span>        <span class="c1"># 接地の情報は、この後の on_collide で改めて設定する</span>
+<span class="linenos">261</span>        <span class="bp">self</span><span class="o">.</span><span class="n">on_floor</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="linenos">262</span>        <span class="bp">self</span><span class="o">.</span><span class="n">pushed</span> <span class="o">=</span> <span class="n">Vec3</span><span class="o">.</span><span class="n">ZERO</span>
+<span class="linenos">263</span>        <span class="bp">self</span><span class="o">.</span><span class="n">ride</span> <span class="o">=</span> <span class="kc">None</span>
+</pre></div>
+</div>
+</div>
+<p>この処理には、床がプレイヤーより先に更新されている必要がある。<code class="docutils literal notranslate"><span class="pre">on_update</span></code> は木に加えた順に呼ばれるので、<code class="docutils literal notranslate"><span class="pre">World</span></code> では床を先に加えている。</p>
+</section>
+<section id="id6">
+<h2><span class="section-number">12.5. </span>崩れる床<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<div class="literal-block-wrapper docutils container" id="id19">
+<div class="code-block-caption"><span class="caption-number">リスト 12.6 </span><span class="caption-text">乗ると崩れる床（step4.py）</span><a class="headerlink" href="#id19" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">127</span><span class="k">class</span><span class="w"> </span><span class="nc">CrumbleBlock</span><span class="p">(</span><span class="n">Block</span><span class="p">):</span>
+<span class="linenos">128</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;乗ってからしばらくすると消え、時間がたつと戻る床。&quot;&quot;&quot;</span>
+<span class="linenos">129</span>
+<span class="linenos">130</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">top</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">131</span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">top</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="mi">15</span><span class="p">)</span>
+<span class="linenos">132</span>        <span class="bp">self</span><span class="o">.</span><span class="n">solid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">collider</span>
+<span class="linenos">133</span>        <span class="bp">self</span><span class="o">.</span><span class="n">timer</span> <span class="o">=</span> <span class="mi">0</span>  <span class="c1"># 0 なら待機中</span>
+<span class="linenos">134</span>
+<span class="linenos">135</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">player</span><span class="p">:</span> <span class="s2">&quot;Player&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">136</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">timer</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">137</span>            <span class="bp">self</span><span class="o">.</span><span class="n">timer</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="linenos">138</span>
+<span class="linenos">139</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_update</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">140</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">timer</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+<span class="linenos">141</span>            <span class="k">return</span>
+<span class="linenos">142</span>        <span class="bp">self</span><span class="o">.</span><span class="n">timer</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">143</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">timer</span> <span class="o">==</span> <span class="n">CRUMBLE_FRAMES</span><span class="p">:</span>
+<span class="linenos">144</span>            <span class="bp">self</span><span class="o">.</span><span class="n">visible</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="linenos">145</span>            <span class="bp">self</span><span class="o">.</span><span class="n">collider</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="linenos">146</span>        <span class="k">elif</span> <span class="bp">self</span><span class="o">.</span><span class="n">timer</span> <span class="o">&gt;=</span> <span class="n">CRUMBLE_FRAMES</span> <span class="o">+</span> <span class="n">CRUMBLE_RETURN_FRAMES</span><span class="p">:</span>
+<span class="linenos">147</span>            <span class="bp">self</span><span class="o">.</span><span class="n">timer</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">148</span>            <span class="bp">self</span><span class="o">.</span><span class="n">visible</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="linenos">149</span>            <span class="bp">self</span><span class="o">.</span><span class="n">collider</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">solid</span>
+<span class="linenos">150</span>
+<span class="linenos">151</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">152</span>        <span class="n">shake</span> <span class="o">=</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">timer</span> <span class="o">*</span> <span class="mi">90</span><span class="p">)</span> <span class="o">*</span> <span class="mf">0.8</span>
+<span class="linenos">153</span>        <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="n">Mat4</span><span class="o">.</span><span class="n">from_translation</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="n">shake</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">timer</span></code> が 0 なら待機中、1 以上なら崩れている途中である。乗ってから 45 フレームで消え、その後 180 フレームで戻る。消える前に床を震わせるのは、危険を予告するためである。予告なしに消えると理不尽に感じられるが、予告があれば「急がなかった自分のせい」と納得できる。</p>
+</section>
+<section id="id7">
+<h2><span class="section-number">12.6. </span>ジャンプ台<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<div class="literal-block-wrapper docutils container" id="id20">
+<div class="code-block-caption"><span class="caption-number">リスト 12.7 </span><span class="caption-text">高く跳ね上げる台（step4.py）</span><a class="headerlink" href="#id20" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">156</span><span class="k">class</span><span class="w"> </span><span class="nc">JumpPad</span><span class="p">(</span><span class="n">Block</span><span class="p">):</span>
+<span class="linenos">157</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;乗ると高く跳ね上げる台。&quot;&quot;&quot;</span>
+<span class="linenos">158</span>
+<span class="linenos">159</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">top</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">160</span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">top</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="mi">14</span><span class="p">)</span>
+<span class="linenos">161</span>
+<span class="linenos">162</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_step</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">player</span><span class="p">:</span> <span class="s2">&quot;Player&quot;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">163</span>        <span class="n">player</span><span class="o">.</span><span class="n">launch</span><span class="p">(</span><span class="n">PAD_SPEED</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id21">
+<div class="code-block-caption"><span class="caption-number">リスト 12.8 </span><span class="caption-text">上向きの速度を与える（step4.py）</span><a class="headerlink" href="#id21" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">287</span>    <span class="k">def</span><span class="w"> </span><span class="nf">launch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">speed</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">288</span><span class="w">        </span><span class="sd">&quot;&quot;&quot;上向きの速度を与えて床から離す。&quot;&quot;&quot;</span>
+<span class="linenos">289</span>        <span class="n">velocity</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">velocity</span>
+<span class="linenos">290</span>        <span class="bp">self</span><span class="o">.</span><span class="n">body</span><span class="o">.</span><span class="n">velocity</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="n">velocity</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">speed</span><span class="p">,</span> <span class="n">velocity</span><span class="o">.</span><span class="n">z</span><span class="p">)</span>
+<span class="linenos">291</span>        <span class="bp">self</span><span class="o">.</span><span class="n">on_floor</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="linenos">292</span>        <span class="bp">self</span><span class="o">.</span><span class="n">ride</span> <span class="o">=</span> <span class="kc">None</span>
+</pre></div>
+</div>
+</div>
+<p>上向きの速さは 5.4 で、ジャンプの 1.5 倍である。高さは速さの 2 乗に比例するので、2 倍強の約 95 まで上がる。<code class="docutils literal notranslate"><span class="pre">launch</span></code> は、次の章で敵を踏んだときにも使う。</p>
+</section>
+<section id="id8">
+<h2><span class="section-number">12.7. </span>復帰地点<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<div class="literal-block-wrapper docutils container" id="id22">
+<div class="code-block-caption"><span class="caption-number">リスト 12.9 </span><span class="caption-text">復帰地点を更新する旗（step4.py）</span><a class="headerlink" href="#id22" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">195</span><span class="k">class</span><span class="w"> </span><span class="nc">Checkpoint</span><span class="p">(</span><span class="n">Touchable</span><span class="p">):</span>
+<span class="linenos">196</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;落ちたときの復帰地点を更新する旗。&quot;&quot;&quot;</span>
+<span class="linenos">197</span>
+<span class="linenos">198</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">199</span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">pos</span> <span class="o">+</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Collider</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span> <span class="n">mass</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">trigger</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="linenos">200</span>
+<span class="linenos">201</span>    <span class="k">def</span><span class="w"> </span><span class="nf">touch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">player</span><span class="p">:</span> <span class="s2">&quot;Player&quot;</span><span class="p">,</span> <span class="n">contact</span><span class="p">:</span> <span class="n">Contact</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">202</span>        <span class="n">player</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">checkpoint</span> <span class="o">=</span> <span class="bp">self</span>
+<span class="linenos">203</span>
+<span class="linenos">204</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">205</span>        <span class="n">world</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span>
+<span class="linenos">206</span>        <span class="n">reached</span> <span class="o">=</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">World</span><span class="p">)</span> <span class="ow">and</span> <span class="n">world</span><span class="o">.</span><span class="n">checkpoint</span> <span class="ow">is</span> <span class="bp">self</span>
+<span class="linenos">207</span>        <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="n">Mat4</span><span class="o">.</span><span class="n">from_translation</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mf">1.5</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">),</span> <span class="mi">7</span><span class="p">)</span>
+<span class="linenos">208</span>        <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="n">Mat4</span><span class="o">.</span><span class="n">from_translation</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">8</span> <span class="k">if</span> <span class="n">reached</span> <span class="k">else</span> <span class="mi">13</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id23">
+<div class="code-block-caption"><span class="caption-number">リスト 12.10 </span><span class="caption-text">復帰地点に戻す（step4.py）</span><a class="headerlink" href="#id23" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">429</span>    <span class="k">def</span><span class="w"> </span><span class="nf">return_to_checkpoint</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">430</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">checkpoint</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">431</span>            <span class="bp">self</span><span class="o">.</span><span class="n">player</span><span class="o">.</span><span class="n">respawn</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">)</span>
+<span class="linenos">432</span>        <span class="k">else</span><span class="p">:</span>
+<span class="linenos">433</span>            <span class="bp">self</span><span class="o">.</span><span class="n">player</span><span class="o">.</span><span class="n">respawn</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">checkpoint</span><span class="o">.</span><span class="n">transform</span><span class="o">.</span><span class="n">pos</span> <span class="o">-</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<p>長い道のりを最初からやり直させると、挑戦する気持ちが失われる。難しい場所の直前に旗を置き、失敗した場所からすぐに再挑戦できるようにする。</p>
+</section>
+<section id="id9">
+<h2><span class="section-number">12.8. </span>ゴール<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<div class="literal-block-wrapper docutils container" id="id24">
+<div class="code-block-caption"><span class="caption-number">リスト 12.11 </span><span class="caption-text">クリスタルを集めると開く門（step4.py）</span><a class="headerlink" href="#id24" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">211</span><span class="k">class</span><span class="w"> </span><span class="nc">Goal</span><span class="p">(</span><span class="n">Touchable</span><span class="p">):</span>
+<span class="linenos">212</span><span class="w">    </span><span class="sd">&quot;&quot;&quot;クリスタルを必要な数だけ集めると開く門。&quot;&quot;&quot;</span>
+<span class="linenos">213</span>
+<span class="linenos">214</span>    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">215</span>        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">pos</span> <span class="o">+</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Collider</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">mass</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">trigger</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="linenos">216</span>        <span class="bp">self</span><span class="o">.</span><span class="n">opened</span> <span class="o">=</span> <span class="kc">False</span>
+<span class="linenos">217</span>
+<span class="linenos">218</span>    <span class="k">def</span><span class="w"> </span><span class="nf">touch</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">player</span><span class="p">:</span> <span class="s2">&quot;Player&quot;</span><span class="p">,</span> <span class="n">contact</span><span class="p">:</span> <span class="n">Contact</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">219</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">opened</span><span class="p">:</span>
+<span class="linenos">220</span>            <span class="n">player</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">cleared</span> <span class="o">=</span> <span class="kc">True</span>
+<span class="linenos">221</span>
+<span class="linenos">222</span>    <span class="k">def</span><span class="w"> </span><span class="nf">on_draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">223</span>        <span class="n">color</span> <span class="o">=</span> <span class="mi">10</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">opened</span> <span class="k">else</span> <span class="mi">13</span>
+<span class="linenos">224</span>        <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">):</span>
+<span class="linenos">225</span>            <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="n">Mat4</span><span class="o">.</span><span class="n">from_translation</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">color</span><span class="p">)</span>
+<span class="linenos">226</span>        <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="n">Mat4</span><span class="o">.</span><span class="n">from_translation</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">0</span><span class="p">)),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">28</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">color</span><span class="p">)</span>
+<span class="linenos">227</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">opened</span><span class="p">:</span>
+<span class="linenos">228</span>            <span class="bp">self</span><span class="o">.</span><span class="n">shaded</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="linenos">229</span>            <span class="bp">self</span><span class="o">.</span><span class="n">dither</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="linenos">230</span>            <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="n">Mat4</span><span class="o">.</span><span class="n">IDENTITY</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">7</span> <span class="k">if</span> <span class="n">pyxel</span><span class="o">.</span><span class="n">frame_count</span> <span class="o">%</span> <span class="mi">16</span> <span class="o">&lt;</span> <span class="mi">8</span> <span class="k">else</span> <span class="mi">10</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="literal-block-wrapper docutils container" id="id25">
+<div class="code-block-caption"><span class="caption-number">リスト 12.12 </span><span class="caption-text">クリスタルを数え、ゴールを開く（step4.py）</span><a class="headerlink" href="#id25" title="Link to this code"></a></div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">435</span>    <span class="k">def</span><span class="w"> </span><span class="nf">add_crystal</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="linenos">436</span>        <span class="bp">self</span><span class="o">.</span><span class="n">crystals</span> <span class="o">+=</span> <span class="mi">1</span>
+<span class="linenos">437</span>        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">crystals</span> <span class="o">&gt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">need</span><span class="p">:</span>
+<span class="linenos">438</span>            <span class="bp">self</span><span class="o">.</span><span class="n">goal</span><span class="o">.</span><span class="n">opened</span> <span class="o">=</span> <span class="kc">True</span>
+</pre></div>
+</div>
+</div>
+<p>必要な数は、置いた数より少なくする。全部を集めなくても進めるので、苦手な場所を避けられる。一方で、すべてを集めるという目標も残る。</p>
+<p>ダウンロード: <a class="reference download internal" download="" href="_downloads/c02eedc666b6f534aa1cdc8416d4440c/step4.py"><code class="xref download docutils literal notranslate"><span class="pre">step4.py</span></code></a></p>
+</section>
+<section id="id10">
+<h2><span class="section-number">12.9. </span>試してみよう<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p>乗っている間だけ、ゆっくり沈む床 <code class="docutils literal notranslate"><span class="pre">SinkingBlock</span></code> を作る。</p></li>
+<li><p>触れるとライトの向きが変わり、世界の陰影が変化するアイテムを作る。</p></li>
+</ol>
+</section>
+<section id="id11">
+<h2><span class="section-number">12.10. </span>まとめ<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>触れたときの処理を相手に任せると、種類を増やしてもプレイヤーは変わらない。</p></li>
+<li><p>動く床は動いた量を残し、乗っているプレイヤーが同じだけ動く。</p></li>
+<li><p>危険は予告し、よいものの判定は大きくする。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="ch11_camera.html" class="btn btn-neutral float-left" title="11. カメラを作る" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="ch13_enemy.html" class="btn btn-neutral float-right" title="13. 敵を作る" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

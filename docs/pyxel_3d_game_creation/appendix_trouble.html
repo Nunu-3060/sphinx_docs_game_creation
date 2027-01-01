@@ -1,0 +1,272 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>困ったときは &mdash; Pyxel による 3D ゲーム作成入門</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=4ae1632d" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=f4ea6a43" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=19757887"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="_static/translations.js?v=4755f45a"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="「試してみよう」の解答例" href="appendix_answers.html" />
+    <link rel="prev" title="数式のまとめ" href="appendix_math.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            Pyxel による 3D ゲーム作成入門
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">本編</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="ch01_setup.html">1. Pyxel と環境構築</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch02_planning.html">2. ゲームの企画</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch03_basics.html">3. Pyxel の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch04_projection.html">4. 3D を画面に映す</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch05_faces.html">5. 面を描く</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch06_cube.html">6. Cube の基本</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch07_vector.html">7. ベクトルと動き</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch08_matrix.html">8. 行列と回転</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch09_player.html">9. プレイヤーを動かす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch10_collision.html">10. 地形と当たり判定</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch11_camera.html">11. カメラを作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch12_gimmick.html">12. アイテムと仕掛け</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch13_enemy.html">13. 敵を作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch14_scene.html">14. ゲームの流れを作る</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch15_stage.html">15. ステージを設計する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch16_visual.html">16. 見た目を整える</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch17_sound.html">17. 音と演出</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch18_test.html">18. テストと調整</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch19_publish.html">19. 公開する</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch20_model.html">20. 3D モデルを使う</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch21_physics.html">21. 物理演算を使う</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ch22_next.html">22. 次のステップ</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">付録</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="appendix_api.html">Cube の API 早見表</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_math.html">数式のまとめ</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">困ったときは</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#id2">導入と起動</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id3">表示</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id4">動きと衝突</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#id5">音と公開</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_answers.html">「試してみよう」の解答例</a></li>
+<li class="toctree-l1"><a class="reference internal" href="appendix_samples.html">サンプルコード一覧</a></li>
+<li class="toctree-l1"><a class="reference internal" href="glossary.html">用語集</a></li>
+<li class="toctree-l1"><a class="reference internal" href="references.html">参考文献</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">Pyxel による 3D ゲーム作成入門</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">困ったときは</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>困ったときは<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2>導入と起動<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 38.0%" />
+<col style="width: 62.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>症状</p></th>
+<th class="head"><p>原因と対処</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">module</span> <span class="pre">named</span> <span class="pre">'pyxel'</span></code> と表示される</p></td>
+<td><p>仮想環境が有効になっていない。<code class="docutils literal notranslate"><span class="pre">.venv\Scripts\activate</span></code> を実行する。ブラウザ版で表示された場合は、本体の読み込みに失敗している。ページを読み込み直すか、<a class="reference internal" href="ch19_publish.html"><span class="doc">第 19 章</span></a> の再試行の処理を加える。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">module</span> <span class="pre">named</span> <span class="pre">'pyxel.cube'</span></code> と表示される</p></td>
+<td><p>Pyxel が 3.0 より古い。<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pyxel==3.0.8</span></code> を実行する。</p></td>
+</tr>
+<tr class="row-even"><td><p>モデルや画像のファイルが見つからない</p></td>
+<td><p>相対パスの基準が想定と違う。<code class="docutils literal notranslate"><span class="pre">Path(__file__).with_name(&quot;ファイル名&quot;)</span></code> のように、プログラムの位置を基準に指定する。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h2>表示<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 38.0%" />
+<col style="width: 62.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>症状</p></th>
+<th class="head"><p>原因と対処</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>何も表示されない</p></td>
+<td><p>カメラを根の <code class="docutils literal notranslate"><span class="pre">camera</span></code> に設定したか、<code class="docutils literal notranslate"><span class="pre">look_at</span></code> の位置と見る点が正しいか、<code class="docutils literal notranslate"><span class="pre">near</span></code> と <code class="docutils literal notranslate"><span class="pre">far</span></code> の範囲に入っているかを調べる。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ノードが表示されない</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">add_child</span></code> を忘れている、または <code class="docutils literal notranslate"><span class="pre">visible</span></code> が <code class="docutils literal notranslate"><span class="pre">False</span></code> になっている。<code class="docutils literal notranslate"><span class="pre">super().__init__()</span></code> の呼び忘れも調べる。</p></td>
+</tr>
+<tr class="row-even"><td><p>物体が遠くで大きく回ってしまう</p></td>
+<td><p>行列を掛ける順序が逆である。<code class="docutils literal notranslate"><span class="pre">translation</span> <span class="pre">*</span> <span class="pre">rotation</span></code> の順にする。</p></td>
+</tr>
+<tr class="row-odd"><td><p>自作の図形の面が一部見えない</p></td>
+<td><p>三角形の頂点の順序が逆で、裏面とみなされている。外から見て反時計回りに並べる。</p></td>
+</tr>
+<tr class="row-even"><td><p>影が映らない</p></td>
+<td><p>影を、地面より先に描いている。地面を先に木へ加える。</p></td>
+</tr>
+<tr class="row-odd"><td><p>重なった面がちらつく</p></td>
+<td><p>2 つの面が同じ位置にある。わずかに離すか、<code class="docutils literal notranslate"><span class="pre">depth_offset</span></code> を使う。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h2>動きと衝突<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 38.0%" />
+<col style="width: 62.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>症状</p></th>
+<th class="head"><p>原因と対処</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>斜めに動くと速い</p></td>
+<td><p>入力のベクトルを正規化していない。</p></td>
+</tr>
+<tr class="row-odd"><td><p>床をすり抜ける</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">on_collide</span></code> で位置を戻していない、または位置を直接大きく動かしている。<code class="docutils literal notranslate"><span class="pre">velocity</span></code> で動かせば、途中にある床も検出される。</p></td>
+</tr>
+<tr class="row-even"><td><p>床の上で細かく震える</p></td>
+<td><p>押し戻しの後に縦の速度を 0 にしていない。継ぎ目だけで起きる場合は、押し戻した量の差し引きを忘れている。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ときどきジャンプできない</p></td>
+<td><p>接地の情報が消えるタイミングが早すぎる。<code class="docutils literal notranslate"><span class="pre">on_update</span></code> でジャンプを判断した<strong>後に</strong> <code class="docutils literal notranslate"><span class="pre">False</span></code> にする。</p></td>
+</tr>
+<tr class="row-even"><td><p>動く床から滑り落ちる</p></td>
+<td><p>床の動いた量をプレイヤーに加えていない。または、床がプレイヤーより後に更新されている。</p></td>
+</tr>
+<tr class="row-odd"><td><p>アイテムを 1 度に 2 回取ってしまう</p></td>
+<td><p>取得済みかどうかを <code class="docutils literal notranslate"><span class="pre">active</span></code> で確かめていない。</p></td>
+</tr>
+<tr class="row-even"><td><p>落下やジャンプの速さが変わった</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fps</span></code> を変えた。本書の速度は 1 フレームあたりの値なので、調整し直す必要がある。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h2>音と公開<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 38.0%" />
+<col style="width: 62.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>症状</p></th>
+<th class="head"><p>原因と対処</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>効果音が途切れる</p></td>
+<td><p>BGM と同じチャンネルを使っている。チャンネルを分ける。</p></td>
+</tr>
+<tr class="row-odd"><td><p>BGM の各パートがずれていく</p></td>
+<td><p>チャンネルごとの長さがそろっていない。</p></td>
+</tr>
+<tr class="row-even"><td><p>ブラウザ版で <code class="docutils literal notranslate"><span class="pre">flip</span></code> がエラーになる</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pyxel.flip</span></code> はブラウザ版では使えない。<code class="docutils literal notranslate"><span class="pre">pyxel.run</span></code> を使う。</p></td>
+</tr>
+<tr class="row-odd"><td><p>ブラウザ版が始まらない</p></td>
+<td><p>画面をクリックする。HTML ファイルを直接開いている場合は、Web サーバーを通して開く。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="appendix_math.html" class="btn btn-neutral float-left" title="数式のまとめ" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="appendix_answers.html" class="btn btn-neutral float-right" title="「試してみよう」の解答例" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Nunu_3060.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
